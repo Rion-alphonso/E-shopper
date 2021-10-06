@@ -1,0 +1,70 @@
+
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Advertisement <div class="weight-600 font-30 text-blue">Product  </div>
+						</h4>
+						
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+	
+			<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					
+					<form method="post">
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Name</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="name" type="text" placeholder="Enter Name" required>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Subject</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="subject" placeholder="Enter Subject" type="text" required>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label for="example-datetime-local-input" class="col-sm-12 col-md-2 col-form-label">Message</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="msg" placeholder="Enter Message " type="text">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label"> Image</label>
+							<div class="col-sm-12 col-md-6">
+								<input type="file" name="myImage" name="img" accept="image/x-png,image/gif,image/jpeg" />
+							</div>
+						</div>
+						
+						
+						
+						
+						 <center><button type="submit" class="btn btn-warning">Submit</button></center>
+				    </form>
+
+                 	</div>
+					</div>
+			
+				
+				
+				
+				<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	 {% endblock %}

@@ -1,0 +1,94 @@
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Welcome back <div class="weight-600 font-30 text-blue">Admin </div>
+						</h4>
+						 <a href="/adm_profit3"> <button type="button" class="btn btn-info" >Year</button></a>&nbsp; &nbsp; &nbsp;
+						 <a href="/adm_profit"> <button type="button" class="btn btn-warning">Month</button></a> &nbsp; &nbsp; &nbsp;
+						 <a href="/adm_profit4"> <button type="button" class="btn btn-primary">Day</button></a>
+						<div align="right"> <h3 class="weight-500 font-22 text-black"> Day</h3></div>
+
+
+						 
+					</div>
+				</div>
+			</div>
+
+			<div class="card-box mb-30">
+
+			
+				<h2 class="h4 pd-20">Profit Product List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>Sno</th>
+							<th>Product name</th>
+							<th>Price</th>
+							<th>Quantity</th>
+							<th>Date</th>
+							<th>Total</th>
+							<th>Profit</th>
+						</tr>
+					
+					<tbody>
+						{% for pur in pur %}
+					    <tr>
+							<td>{{pur.sno}}</td>
+							<td>{{pur.productname[0:29]}}</td>
+							<td>{{pur.productprice}}</td>
+							<td>{{pur.quantity}}</td>
+							<td>{{pur.date}}</td>
+							<td>{{pur.total}}</td>
+							<td>{{pur.profit}}</td>
+
+						</tr>
+						{% endfor %}
+
+					</tbody>
+				</table>
+			</div>
+			</div>
+
+			
+
+<div id="piechart" align="center"></div>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script type="text/javascript">
+// Load google charts
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawChart);
+
+// Draw the chart and set the chart values
+function drawChart() {
+  var data = google.visualization.arrayToDataTable([
+  ['Task', 'Hours per Day'],
+  ['Total products price', {{per_price}}],
+  ['Total Tax amount ', {{per_tax}}],
+  ['Delivery Costs', {{per_delivery}}],
+  ['Discounts', {{per_discount}}],
+  ['profit', {{per_profit}}]
+
+]);
+
+  // Optional; add a title and set the width and height of the chart
+  var options = {'title':'my average Profit', 'width':550, 'height':400};
+
+  // Display the chart inside the <div> element with id="piechart"
+  var chart = new google.visualization.PieChart(document.getElementById('piechart'));
+  chart.draw(data, options);
+}
+</script>
+
+ {% endblock %}

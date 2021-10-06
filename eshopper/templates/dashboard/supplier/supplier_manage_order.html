@@ -1,0 +1,72 @@
+{% extends "dashboard/supplier/sup_layout.html" %}
+{% block body %}
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Manage <div class="weight-600 font-30 text-blue">Order </div>
+						</h4>
+						
+					</div>
+				</div>
+			</div>
+	   <div class="mobile-menu-overlay"></div>
+	   <div class="card-box mb-30">
+			
+				<h2 class="h4 pd-20">Product List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>Product ID</th>
+							<th>Product Name</th>
+							<th>Brand</th>
+							<th>Price</th>
+							<th>Category Name</th>
+							<th>Stock</th>
+							<th>Reject</th>
+							<th>Accept</th>
+							
+						</tr>
+					
+					<tbody>
+
+							   {% for pur in pur %}
+					<tr>
+							<td>{{pur.productid}}</td>
+							<td>{{pur.productname[0:25]}}</td>
+							<td>{{pur.brand}}</td>
+							<td>{{pur.price}}</td>
+							<td>{{pur.categoryname}}</td>
+							<td>{{pur.stock}}</td>
+							<td>
+								{% if pur.status == "rejected" %}
+								  <a href="/reject/{{pur.productid}}" style="pointer-events:none" class="btn btn-secondary">Reject Order</a>
+								{% else %}
+								<a href="/reject/{{pur.productid}}" class="btn btn-danger">Reject Order</a>
+								{% endif %}
+							</td>
+							<td>
+								{% if pur.status == "accepted" %}
+							  <a href="/accept/{{pur.productid}}" class="btn btn-warning">Accpted</a></td>
+								{% else %}
+								<a href="/accept/{{pur.productid}}" class="btn btn-success">Accept Order</a>
+								{% endif %}
+							</td>
+						</tr>
+						{% endfor %}
+
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+			
+			
+	</div>
+	   
+ {% endblock %}

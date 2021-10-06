@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Supplier Registration form </title>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600&display=swap" rel="stylesheet"><link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css'>
+<link rel="stylesheet" href="{{ url_for('static',filename='supplier/style.css')}}">
+</head>
+<body style="background-color:"><br><br>
+<div style="background-image: url('log.png');">
+<!-- partial:index.partial.html -->
+
+<!--PEN HEADER--><div>
+    <div class="container overflow-hidden">
+      <!--multisteps-form-->
+      <div class="multisteps-form">
+        <!--progress bar-->
+        <div class="row">
+          <div class="col-12 col-lg-8 ml-auto mr-auto mb-4">
+            <div class="multisteps-form__progress">
+              <button class="multisteps-form__progress-btn js-active" type="button" title="User Info">Supplier Info</button>
+              <button class="multisteps-form__progress-btn" type="button" title="Address">Address</button>
+              <button class="multisteps-form__progress-btn" type="button" title="Order Info">Order Info</button>
+
+            </div>
+          </div>
+        </div>
+        <!--form panels-->
+        <div class="row">
+         <div class="col-12 col-lg-8 ml-auto mr-auto mb-4" >
+            <form method="post" class="multisteps-form__form">
+              <!--single form panel-->
+              <div  class="multisteps-form__panel shadow p-4 rounded bg-white js-active" data-animation="scaleIn">
+                <h3 class="multisteps-form__title"><b>Basic Account Credentials</b></h3>
+                <div class="multisteps-form__content">
+                  <div class="form-row mt-4">
+                    <div class="col-12 col-sm-6">
+                      <input class="multisteps-form__input form-control" type="text" placeholder="First Name"/>
+                    </div>
+                    <div class="col-12 col-sm-6 mt-4 mt-sm-0">
+                      <input class="multisteps-form__input form-control" type="text" placeholder="Last Name"/>
+                    </div>
+                  </div>
+                  <div class="form-row mt-4">
+                    <div class="col-12 col-sm-6">
+                      <input class="multisteps-form__input form-control" type="number" placeholder="Phone number"/>
+                    </div>
+                    <div class="col-12 col-sm-6 mt-4 mt-sm-0">
+                      <input class="multisteps-form__input form-control" type="email" placeholder="Email"/>
+                    </div>
+                  </div>
+                  <div class="form-row mt-4">
+                    <div class="col-12 col-sm-6">
+                      <input class="multisteps-form__input form-control" type="password" placeholder="Password"/>
+                    </div>
+                    <div class="col-12 col-sm-6 mt-4 mt-sm-0">
+                      <input class="multisteps-form__input form-control" type="password" placeholder="Repeat Password"/>
+                    </div>
+                  </div>
+                  <div class="button-row d-flex mt-4">
+
+                   <button class="btn btn-primary ml-auto js-btn-next" type="button" title="Next">Next</button>
+                  </div>
+                </div>
+              </div>
+              <!--single form panel-->
+              <div class="multisteps-form__panel shadow p-4 rounded bg-white" data-animation="scaleIn">
+                <h3 class="multisteps-form__title">Supplier Address</h3>
+                <div class="multisteps-form__content">
+                  <div class="form-row mt-4">
+                    <div class="col">
+                      <input class="multisteps-form__input form-control" type="text" placeholder="Company name"/>
+                    </div>
+                  </div>
+                  <div class="form-row mt-4">
+                    <div class="col">
+                      <input class="multisteps-form__input form-control" type="text" placeholder="Address"/>
+                    </div>
+                  </div>
+                  <div class="form-row mt-4">
+                    <div class="col-12 col-sm-6">
+                      <input class="multisteps-form__input form-control" type="text" placeholder="City"/>
+                    </div>
+                    <div class="col-6 col-sm-3 mt-4 mt-sm-0">
+                      <select class="multisteps-form__select form-control">
+                        <option selected="selected">State...</option>
+                        <option>karnataka</option>
+						<option>Kerala</option>
+
+                      </select>
+                    </div>
+                    <div class="col-6 col-sm-3 mt-4 mt-sm-0">
+                      <input class="multisteps-form__input form-control" type="text" placeholder="pincode"/>
+                    </div>
+                  </div>
+                  <div class="button-row d-flex mt-4">
+                    <button class="btn btn-primary js-btn-prev" type="button" title="Prev">Prev</button>
+                    <button class="btn btn-primary ml-auto js-btn-next" type="button" title="Next">Next</button>
+                  </div>
+                </div>
+              </div>
+              <!--single form panel-->
+              <div class="multisteps-form__panel shadow p-4 rounded bg-white" data-animation="scaleIn">
+                <h3 class="multisteps-form__title">Payment Method & Info</h3>
+                <div class="multisteps-form__content">
+                  <div class="form-row mt-4">
+                    <div class="col">
+                      <select class="multisteps-form__select form-control">
+                        <option selected="selected">Debit Card Type</option>
+                        <option value="1">Master card</option>
+													<option value="2">visa card</option>
+													<option value="3">Rupay card</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row mt-4">
+                    <div class="col">
+                      <input class="multisteps-form__input form-control" type="number" placeholder="Credit Card Number"/>
+                    </div>
+                  </div>
+                  <div class="form-row mt-4">
+                    <div class="col-12 col-sm-6">
+                      <input class="multisteps-form__input form-control" type="text" placeholder="CVC"/>
+                    </div>
+                    <div class="col-6 col-sm-3 mt-4 mt-sm-0">
+                      <select class="multisteps-form__select form-control">
+                        <option selected="selected">month</option>
+                        <option>January</option>
+															<option>February</option>
+															<option>March</option>
+															<option>April</option>
+															<option>May</option>
+															<option>June</option>
+															<option>July</option>
+															<option>August</option>
+															<option>September</option>
+															<option>October</option>
+															<option>November</option>
+															<option>December</option>
+
+                      </select>
+                    </div>
+                    <div class="col-6 col-sm-3 mt-4 mt-sm-0">
+					<select class="multisteps-form__select form-control">
+                        <option selected="selected">Year</option>
+						<option>2021</option>
+
+                      <option>2020</option>
+															<option>2019</option>
+															<option>2018</option>
+															<option>2017</option>
+															<option>2016</option>
+															<option>2015</option>
+															<option>2014</option>
+															<option>2013</option>
+															<option>2012</option>
+															<option>2011</option>
+															<option>2010</option>
+															<option>2009</option>
+															</select>
+                    </div>
+                  </div>
+
+
+                  <div class="row">
+                    <div class="button-row d-flex mt-4 col-12">
+                      <button class="btn btn-primary js-btn-prev" type="button" title="Prev">Prev</button>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <!--single form panel-->
+
+
+                </div>
+              </div>
+            </form>
+        					  <button class="btn btn-success ml-auto" type="submit" id="btn" title="Send">Submit</button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- partial -->
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css'></script>
+<script  src="{{ url_for('static',filename='supplier/script.js')}}"></script>
+<script>document.getElementById("btn").submit();</script>
+
+</body>
+</html>

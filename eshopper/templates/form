@@ -1,0 +1,197 @@
+ Credit card form content -->
+                    <div class="tab-content">
+                        <!-- credit card info-->
+
+                        <div id="credit-card" class="tab-pane fade show active pt-3">
+
+                                <div class="form-group"> <label for="username">
+                                        <h6>Card Owner</h6>
+                                    </label> <input type="text" name="username" placeholder="Card Owner Name" required class="form-control "> </div>
+                                <div class="form-group"> <label for="cardNumber">
+                                        <h6>Card number</h6>
+                                    </label>
+                                    <div class="input-group"> <input type="text" name="cardnumber" placeholder="Valid card number" class="form-control " required>
+                                        <div class="input-group-append"> <span class="input-group-text text-muted"> <i class="fab fa-cc-visa mx-1"></i> <i class="fab fa-cc-mastercard mx-1"></i> <i class="fab fa-cc-amex mx-1"></i> </span> </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                        <div class="form-group"> <label><span class="hidden-xs">
+                                                    <h6>Expiration Date</h6>
+                                                </span></label>
+                                            <div class="input-group"> <input type="number" placeholder="MM" name="month" class="form-control" required> <input type="number" placeholder="YY" name="year" class="form-control" required> </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group mb-4"> <label data-toggle="tooltip" title="Three digit CV code on the back of your card">
+                                                <h6>CVV <i class="fa fa-question-circle d-inline"></i></h6>
+                                            </label> <input type="text" name="cvv" required class="form-control"> </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer"> <button type="submit" name="submit_button" class="subscribe btn btn-primary btn-block shadow-sm" value="creditcard"> Confirm Payment </button>
+
+                        </div>
+                    </div> <!-- End -->
+                    <!-- Paypal info -->
+                    <div id="paypal" class="tab-pane fade pt-3">
+
+                        <h6 class="pb-2">Select your paypal account type</h6>
+                        <div class="form-group "> <label class="radio-inline"> <input type="radio" name="optradio" checked> Domestic </label> <label class="radio-inline"> <input type="radio" name="optradio" class="ml-5">International </label></div>
+                           <div class="form-group"> <label for="username">
+                                        <h6>Paypal email id</h6>
+                                    </label> <input type="text" name="email" placeholder="Paypal email id" required class="form-control ">
+                           </div>
+                        <p> <button type="button" class="btn btn-primary " name="submit_button" value="paypal"><i class="fab fa-paypal mr-2"></i> Log into my Paypal</button> </p>
+                        <p class="text-muted"> Note: After clicking on the button, you will be directed to a secure gateway for payment. After completing the payment process, you will be redirected back to the website to view details of your order. </p>
+
+                    </div> <!-- End -->
+                    <!-- bank transfer info -->
+                    <div id="net-banking" class="tab-pane fade pt-3">
+
+                        <div class="form-group "> <label for="Select Your Bank">
+                                <h6>Select your Bank</h6>
+                            </label> <select class="form-control" id="ccmonth" name="bank">
+                                <option value="" selected disabled>--Please select your Bank--</option>
+                                <option>HDFC Bank</option>
+                                <option>State Bank of India</option>
+                                <option>ICICI Bank</option>
+                                <option>Axis Bank</option>
+                                <option>Kotak Mahindra Bank</option>
+                                <option>IndusInd Bank</option>
+                                <option>Yes Bank</option>
+                                <option>Union Bank</option>
+                                <option>Canara Bank</option>
+                                <option>Karnataka Bank</option>
+                            </select>
+							<div class="form-group"> <label for="username">
+                                        <h6>Account Holder Name</h6>
+                                    </label> <input type="text" name="account_holder_name" placeholder="Enter Account Holder Name" required class="form-control ">
+                            </div>
+                            <div class="form-group"> <label for="username">
+                                        <h6>Account Number</h6>
+                                    </label> <input type="text" name="account_name" placeholder="Enter Account Number" required class="form-control ">
+                            </div>
+                            <div class="form-group"> <label for="username">
+                                        <h6>Re-enter account number</h6>
+                                    </label> <input type="text" name="re_account_number" placeholder="Enter Re-enter account number" required class="form-control ">
+                            </div>
+                            <div class="form-group"> <label for="username">
+                                        <h6>IFSC code</h6>
+                                    </label> <input type="text" name="ifsc_code" placeholder="Enter IFSC code" required class="form-control ">
+                            </div>
+						</div>
+                        <div class="form-group">
+                            <p> <button type="submit" class="btn btn-primary " name="submit_button" value="netbank"><i class="fas fa-mobile-alt mr-2"></i> Proceed Payment</button> </p>
+                        </div>
+                        <p class="text-muted">Note: After clicking on the button, you will be directed to a secure gateway for payment. After completing the payment process, you will be redirected back to the website to view details of your order. </p>
+
+                    </div> <!-- End -->
+                    <div id="debitcard" class="tab-pane fade pt-3">
+
+                                <div class="form-group"> <label for="username">
+                                        <h6>Card Owner</h6>
+                                    </label> <input type="text" name="username_dr" placeholder="Card Owner Name" required class="form-control "> </div>
+                                <div class="form-group"> <label for="cardNumber">
+                                        <h6>Card number</h6>
+                                    </label>
+                                    <div class="input-group"> <input type="text" name="cardnumber_dr" placeholder="Valid card number" class="form-control " required>
+                                        <div class="input-group-append"> <span class="input-group-text text-muted"> <i class="fab fa-cc-visa mx-1"></i> <i class="fab fa-cc-mastercard mx-1"></i> <i class="fab fa-cc-amex mx-1"></i> </span> </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                        <div class="form-group"> <label><span class="hidden-xs">
+                                                    <h6>Expiration Date</h6>
+                                                </span></label>
+                                            <div class="input-group"> <input type="number" placeholder="MM" name="month_dr" class="form-control" required> <input type="number" placeholder="YY" name="year_dr" class="form-control" required> </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group mb-4"> <label data-toggle="tooltip" title="Three digit CV code on the back of your card">
+                                                <h6>CVV <i class="fa fa-question-circle d-inline"></i></h6>
+                                            </label> <input type="text" name="cvv_dr" required class="form-control"> </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer"> <button type="submit" name="submit_button" class="subscribe btn btn-primary btn-block shadow-sm" value="debitcard"> Confirm Payment </button>
+
+                        </div>
+                </div>
+                    <!-- End -->
+                </div>
+            </div>
+        </div>
+    </div>
+                                <script type='text/javascript' src='https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.bundle.min.js'></script>
+                                <script type='text/javascript'>$(function() {
+                                    $('[data-toggle="tooltip"]').tooltip()
+                                })</script>
+											   </div>
+
+
+
+
+
+
+
+
+
+
+
+ if request.method == 'post':
+            if request.form['submit_button'] == 'creditcard':
+                name = request.form.get('username')
+                cardno = request.form.get('cardnumber')
+                e_month = request.form.get('month')
+                e_year = request.form.get('year')
+                cvv = request.form.get('cvv')
+                hashed_password = bcrypt.generate_password_hash(cvv).decode('utf-8')
+                payment_add = payment_details.query.filter_by(user=session['user']).first()
+                if payment_add.user == session['user']:
+                    payment_add.cr_cardname = name
+                    payment_add.cr_cardnumber = cardno
+                    payment_add.cr_month = e_month
+                    payment_add.cr_year = e_year
+                    payment_add.cr_cvv = hashed_password
+                    db.session.commit()
+                else:
+                    add_pay = payment_details(cr_cardname=name, cr_cardnumber=cardno, user=session['user'],
+                                              cr_month=e_month, cr_year=e_year, cr_cvv=hashed_password)
+                    db.session.add(add_pay)
+                    db.session.commit()
+                return redirect("/checkout4")
+
+            elif request.form['submit_button'] == 'debitcard':
+                name = request.form.get('username_dr')
+                cardno = request.form.get('cardnumber_dr')
+                e_month = request.form.get('month_dr')
+                e_year = request.form.get('year_dr')
+                cvv = request.form.get('cvv_dr')
+                hashed_password = bcrypt.generate_password_hash(cvv).decode('utf-8')
+                payment_add = payment_details.query.filter_by(user=session['user']).first()
+                if payment_add.user == session['user']:
+                    payment_add.dr_cardname = name
+                    payment_add.dr_cardnumber = cardno
+                    payment_add.dr_month = e_month
+                    payment_add.dr_year = e_year
+                    payment_add.dr_cvv = hashed_password
+                    db.session.commit()
+                else:
+                    add_pay = payment_details(dr_cardname=name, dr_cardnumber=cardno, user=session['user'],
+                                              dr_month=e_month, dr_year=e_year, dr_cvv=hashed_password)
+                    db.session.add(add_pay)
+                    db.session.commit()
+            elif request.form['submit_button'] == 'netbank':
+                acc_hol_name = request.form.get('account_holder_name')
+                acc_num = request.form.get('account_number')
+                ifsc = request.form.get('ifsc_code')
+                bank = request.form.get('bank')
+            elif request.form['submit_button'] == 'paypal':
+                acc_type = request.form['optradio']
+                email = request.form['email']
+
+                return redirect("/checkout4")
+
+        return render_template('shop-checkout3.html',buy_user=buy_user)
+    else:
+        flash('User is not logged in, Please login before adding items to wishlist', 'danger')
+        return redirect(url_for("user.login"))

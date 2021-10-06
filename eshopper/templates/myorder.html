@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block body %}
+
+	<section id="cart_items">
+		<div class="container">
+			<div class="breadcrumbs">
+				<ol class="breadcrumb">
+				  <li><a href="#">Home</a></li>
+				  <li class="active">Cart</li>
+				</ol>
+			</div><!--/breadcrums-->
+
+			<div class="review-payment">
+				<h2>Review & Payment</h2>
+			</div>
+
+			<div class="table-responsive cart_info">
+				<table class="table table-condensed">
+					<thead>
+						<tr class="cart_menu">
+							<td class="image">Item</td>
+							<td class="description"></td>
+							<td class="price">Price</td>
+							<td class="quantity">Quantity</td>
+							<td class="total">Total</td>
+							<td></td>
+						</tr>
+					</thead>
+					{% for myorder in myorder %}
+						{% set fname = 'images/product/' + myorder.image %}
+					<tbody>
+
+						<tr>
+							<td class="cart_product">
+								<a href=""><img src="{{ url_for('static',filename=fname)}}" height="150" width="150" alt=""></a>
+							</td>
+							<td class="cart_description">
+								<h4><a href="">{{myorder.productname}}</a></h4>
+								<p>Web ID: 1089772</p>
+							</td>
+							<td class="cart_price">
+								<p>{{myorder.productprice}}</p>
+							</td>
+							<td class="cart_quantity">
+								<div class="cart_quantity_button">
+
+									<input class="cart_quantity_input" type="text" name="quantity" value="1" autocomplete="off" disabled size="2">
+
+								</div>
+							</td>
+							<td class="cart_total">
+								<p class="cart_total_price">{{myorder.productprice}}</p>
+							</td>
+							<td class="cart_delete">
+								<a class="cart_quantity_delete" href="/delete/{{myorder.sno}}"><i class="fa fa-times"></i></a>
+							</td>
+						</tr>
+						{% endfor %}
+
+
+
+
+
+								</table>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+		</div>
+	</section> <!--/#cart_items-->
+
+	
+ {% endblock %}

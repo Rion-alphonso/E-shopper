@@ -1,0 +1,73 @@
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Product <div class="weight-600 font-30 text-blue">Setting Offers </div>
+						</h4>
+
+
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+
+			<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+
+					<form method="post" enctype="multipart/form-data">
+
+                        <div class="form-group row">
+							<label for="example-datetime-local-input" class="col-sm-12 col-md-2 col-form-label">Productid</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="brand" value="{{pro.productid}}" placeholder="Enter Brand " type="text">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Product Name</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="pro_name" placeholder="Enter Product Name" value="{{pro.productname}}" type="text" required>
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Product Price</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="price" value="{{pro.productprice}}" placeholder="Enter Product Price" type="number" required>
+							</div>
+						</div>
+
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Set offer</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="offer"  placeholder="Enter Offer percentage" type="text" required>
+							</div>
+						</div>
+
+						 <center><button type="submit" class="btn btn-warning">Set Offer</button></center>
+				    </form>
+
+                 	</div>
+					</div>
+
+
+
+
+				<!-- Input Validation End -->
+
+			</div>
+
+		</div>
+	</div>
+ {% endblock %}

@@ -1,0 +1,74 @@
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Tax<div class="weight-600 font-30 text-blue">Product </div>
+						</h4>
+						
+						
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+	
+			<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					
+					<form method="post">
+						<div class="form-group row">
+						<label class="col-sm-12 col-md-2 col-form-label"><h5>Product Name</h5></label>
+							     <div class="col-sm-12 col-md-10">
+							
+							     <select class="form-control"  name="product" id="Products">
+									 <option value="" selected disabled>--Please select your product category--</option>
+								 <option>earphones</option>
+									<option>wired_earphones</option>
+								   <option>mobilephones</option>
+									 <option>laptop</option>
+									  <option>washing machine</option>
+									 <option>tv</option>
+									  <option>fan</option>
+									 <option>Watch</option>
+									  <option>mixer</option>
+									 <option>iron</option>
+									  <option>AC</option>
+									 <option>Fridge</option>
+									  <option>cooler</option>
+                            
+                          </select>
+						</div>
+						</div>	
+							<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label"><h5>Tax Rate</h5></label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="rate" placeholder="Enter Tax Rate" type="number" required>
+							</div>
+						<br><br><br>
+						<div class="col-sm-12 col-md-10">
+						 <center><button type="submit" class="btn btn-warning">Compute Tax</button></center>
+						 </div></div>
+				    </form>
+
+                 	</div>
+					</div>
+			
+				
+				
+				
+				<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+ {% endblock %}

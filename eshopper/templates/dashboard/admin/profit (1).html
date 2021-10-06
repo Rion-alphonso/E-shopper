@@ -1,0 +1,153 @@
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Welcome back <div class="weight-600 font-30 text-blue">Rion </div>
+						</h4>
+						<a href="{{ url_for('static',filename='dashboard/add_product.html')}}"> <button type="button" class="btn btn-info" >Add Product</button></a>&nbsp; &nbsp; &nbsp;
+						 <a href="{{ url_for('static',filename='dashboard/delete_product.html')}}"> <button type="button" class="btn btn-warning" >Delete Product</button></a>&nbsp; &nbsp; &nbsp;
+					</div>
+				</div>
+			</div>
+			
+			    	
+			<div class="card-box mb-30">
+			
+				<h2 class="h4 pd-20">Profit Product List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>Product ID</th>
+							<th>Product Name</th>
+							<th>Brand</th>
+							<th>Product Price</th>
+							<th>Supplier</th>
+							<th>Total </th>
+							<th>Profit Amount</th>
+						</tr>
+					
+					<tbody>
+					    <tr>
+							<td>27</td>
+							<td> LG Smart Television</td>
+							<td>LG</td>
+							<td>₹ 49,999</td>
+							
+							<td>Usha Electronics udupi</td>
+                              <td>₹ 52,000</td>
+                               <td>₹ 1,473</td>							  
+						</tr>
+						
+						<tr>
+                            <td>28</td>
+							<td>Acnos Analogue Watch</td>
+							<td>Acnos</td>
+							<td>₹ 1,400</td>
+							
+							<td>Electronic Center,Udupi</td>
+                             <td>₹ 1,600</td>
+                               <td>₹ 180</td>	
+						</tr>
+						<tr>
+							<td>20</td>
+							<td>Whirlpool wsahingmachine</td>
+							<td>whirlpool</td>
+							<td>₹ 9,800</td>
+							
+							<td>Prestige Smart Kitchen, Bannanje</td>
+                              <td>₹ 10,100</td>
+                               <td>₹ 223</td>	
+							 
+						</tr>
+						<tr>
+							
+							  <td>17</td>
+							<td>Lenovo Ideapad S340</td>
+							<td>lenovo</td>
+							<td>₹59,999 </td>
+							
+							<td>Star computer Centre, Brahmava</td>
+                             <td>₹ 60,300</td>
+                               <td>₹ 2,164</td>	
+						</tr>
+						<tr>
+							 <td>4</td>
+							<td>SAMSUNG Galaxy F41</td>
+							<td>samsung</td>
+							<td>₹ 14,499</td>
+							
+							<td>Reliance Digital Electronics Udupi</td>
+                              <td>₹ 15,000</td>
+                               <td>₹ 279</td>	
+							 
+						</tr>
+						<tr>
+							<td>109</td>
+							<td>LG Quad-coreTv</td>
+							<td>lg</td>
+							<td>₹ 41,999</td>
+							
+							<td>Kuber Enterprises Shirva</td>
+							   <td>₹ 43,000</td>
+                               <td>₹ 699</td>
+						</tr>
+						<tr>
+					         <td>74</td>
+							<td>Redux Analogue Blue</td>
+							<td>Redux</td>
+							<td>₹ 1,200</td>
+							
+							<td>Electronic Center Hiriangady</td>
+						     <td>₹ 3,000</td>
+                               <td>₹ 79</td>
+						</tr>
+						<tr>
+							<td>157</td>
+							<td>Preethi Mixer Grinder</td>
+							<td>Preethi</td>
+							<td>₹ 6,500</td>
+							
+							<td>P P Electronics udupi</td>
+                               <td>₹ 8,000</td>
+                               <td>₹ 750</td>
+						   
+						</tr>
+						<tr>
+							<td>251</td>
+							<td>Anchor Ceiling Fan</td>
+							<td>Anchor</td>
+							<td>₹ 4,500</td>
+							
+							<td>Ganesh Electronics Bailur</td>
+                             <td>₹ 6,000</td>
+                               <td>₹ 345</td>
+						 
+						</tr>
+						<tr>
+							<td>177</td>
+							<td>HAVELS  STEALTH</td>
+							<td>HAVELS</td>
+							<td>₹ 6,500</td>
+							
+							<td>Kuber Enterprises Shirva</td>
+                              <td>₹ 8,000</td>
+                               <td>₹ 599</td>
+						 
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+			
+	</div>
+ {% endblock %}

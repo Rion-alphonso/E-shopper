@@ -1,0 +1,62 @@
+{% extends "dashboard/employee/emp_layout.html" %}
+{% block body %}
+
+
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Welcome back <div class="weight-600 font-30 text-blue">{{emp.name}} </div>
+						</h4>
+						<a href="/emp_add_product"> <button type="button" class="btn btn-info" >Add Product</button></a>&nbsp;
+						 <a href="/emp_product_delete"> <button type="button" class="btn btn-warning">Delete Product</button></a>&nbsp;
+						<a href="/manageorder"> <button type="button" class="btn btn-primary">Manage Order</button></a>&nbsp;
+						  <a href="/emp_profit"> <button type="button" class="btn btn-success">Profit Product</button></a>&nbsp; &nbsp; &nbsp;
+					</div>
+				</div>
+			</div>
+			
+			
+			<div class="card-box mb-30">
+			
+				<h2 class="h4 pd-20">Product List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>Product ID</th>
+							<th>Product Name</th>
+							<th>Price</th>
+							<th>Category</th>
+							<th>Brand</th>
+							<th>Total</th>
+						</tr>
+
+					<tbody>
+					{% for pur in pur %}
+					<tr>
+							<td>{{pur.productid}}</td>
+							<td>{{pur.productname[0:25]}}</td>
+							<td>{{pur.productprice}}</td>
+
+							<td>{{pur.categoryname}}</td>
+							<td>{{pur.brand}}</td>
+							<td>{{pur.total}}</td>
+
+						</tr>
+						{% endfor %}
+
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+			
+	</div>
+	 {% endblock %}

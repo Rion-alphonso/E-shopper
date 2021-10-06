@@ -1,0 +1,12 @@
+
+@products.route("/offerpage.html")
+def offerpage():
+    page = request.args.get('page', 1, type=int)
+    product_pro = product.query.filter_by().paginate(page=page, per_page=9)
+    try:
+        loginn = user_login.query.filter_by(email=session['user']).first()
+        if 'user' in session:
+            name=loginn.firstname
+    except:
+        name=""
+    return render_template('offerpage.html', product=product_pro)

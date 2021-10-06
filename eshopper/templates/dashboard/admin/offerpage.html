@@ -1,0 +1,59 @@
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Product <div class="weight-600 font-30 text-blue">Offer</div>
+						</h4>
+						 
+						
+						&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; <a href="/add_offer"> <button type="button" class="btn btn-warning">Set Offer</button></a>&nbsp;
+						 <a href="/offer_page1"> <button type="button" class="btn btn-primary">Single product</button></a>
+					</div>
+				</div>
+			</div>
+			<div class="card-box mb-30">
+			<h2 class="h4 pd-20">Product List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>Product ID</th>
+							<th>Product Name</th>
+							<th>Old Price</th>
+							<th>offer</th>
+							<th>new price</th>
+							<th>total</th>
+							<th>Delete</th>
+							
+						</tr>
+					
+					<tbody>
+					       {% for offer in offer %}
+					<tr>
+							<td>{{offer.productid}}</td>
+							<td>{{offer.productname[0:25]}}</td>
+							<td>{{offer.old_price}}</td>
+
+							<td>{{offer.offer_per}}</td>
+							<td>{{offer.new_price}}</td>
+							<td>{{offer.total}}</td>
+							 <td> <a href="/adm_offer_delete/{{ offer.productid }}" class="btn btn-warning">DELETE</a></td>
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>				
+			</div>
+			
+		</div>
+			
+	</div>
+ {% endblock %}

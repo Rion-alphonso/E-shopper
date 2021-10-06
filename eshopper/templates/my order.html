@@ -1,0 +1,401 @@
+<!doctype html>
+                        <html>
+                            <head>
+                                <meta charset='utf-8'>
+                                <meta name='viewport' content='width=device-width, initial-scale=1'>
+                                <title>My order</title>
+                                <link href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css' rel='stylesheet'>
+                                <link href='https://use.fontawesome.com/releases/v5.7.2/css/all.css' rel='stylesheet'>
+                                <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Home | E-Shopper</title>
+    <link href="{{ url_for('static',filename='css/bootstrap.min.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css/font-awesome.min.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css/prettyPhoto.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css/price-range.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css/animate.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css/main.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css/responsive.css')}}" rel="stylesheet">
+    <!--[if lt IE 9]>
+    <script src="{{ url_for('static',filename='js/html5shiv.js')}}"></script>
+    <script src="{{ url_for('static',filename='js/respond.min.js')}}"></script>
+    <![endif]-->       
+    <link rel="shortcut icon" href="{{ url_for('static',filename='images/ico/favicon.ico')}}">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ url_for('static',filename='images/ico/apple-touch-icon-144-precomposed.png')}}">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ url_for('static',filename='images/ico/apple-touch-icon-114-precomposed.png')}}">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="{{ url_for('static',filename='images/ico/apple-touch-icon-72-precomposed.png')}}">
+    <link rel="apple-touch-icon-precomposed" href="{{ url_for('static',filename='images/ico/apple-touch-icon-57-precomposed.png')}}">
+                                <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+                                <style>@import url('https://fonts.googleapis.com/css?family=Open+Sans&display=swap');
+
+
+body {
+    background-color: lightwhite;
+    font-family: 'Open Sans', serif
+}
+
+
+}
+
+
+
+.card-header:first-child {
+    border-radius: calc(0.37rem - 1px) calc(0.37rem - 1px) 0 0
+}
+
+.card-header {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 0;
+    background-color: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1)
+}
+
+.track {
+    position: relative;
+    background-color: #ddd;
+    height: 7px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    margin-bottom: 60px;
+    margin-top: 50px
+}
+
+.track .step {
+    -webkit-box-flex: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    width: 25%;
+    margin-top: -18px;
+    text-align: center;
+    position: relative
+}
+
+.track .step.active:before {
+    background: #FF5722
+}
+
+.track .step::before {
+    height: 7px;
+    position: absolute;
+    content: "";
+    width: 100%;
+    left: 0;
+    top: 18px
+}
+
+.track .step.active .icon {
+    background: #ee5435;
+    color: #fff
+}
+
+.track .icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    position: relative;
+    border-radius: 100%;
+    background: #ddd
+}
+
+.track .step.active .text {
+    font-weight: 400;
+    color: #000
+}
+
+.track .text {
+    display: block;
+    margin-top: 7px
+}
+
+.itemside {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%
+}
+
+.itemside .aside {
+    position: relative;
+    -ms-flex-negative: 0;
+    flex-shrink: 0
+}
+
+.img-sm {
+    width: 80px;
+    height: 80px;
+    padding: 7px
+}
+
+ul.row,
+ul.row-sm {
+    list-style: none;
+    padding: 50px
+}
+
+.itemside .info {
+    padding-left: 15px;
+    padding-right: 7px
+}
+
+.itemside .title {
+    display: block;
+    margin-bottom: 5px;
+    color: #212529
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem
+}
+
+.btn-warning {
+    color: #ffffff;
+    background-color: #ee5435;
+    border-color: #ee5435;
+    border-radius: 1px
+}
+form{
+ width: 100%;
+ height: 100%;
+}
+
+.btn-warning:hover {
+    color: #ffffff;
+    background-color: #ff2b00;
+    border-color: #ff2b00;
+    border-radius: 5px
+}</style>
+                                </head>
+                                <body oncontextmenu='return false' class='snippet-body'>
+
+        
+        <header id="header"><!--header-->
+		<div id="successMessage" class="col-md-12">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible">
+					<button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                 <center> {{ message }}</center>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+        </div>
+
+		<div class="header_top"><!--header_top-->
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="contactinfo">
+							<ul class="nav nav">
+								<li><a href="#"><i class="fa fa-phone"></i> +91 9845853875</a></li>
+								<li><a href="#"><i class="fa fa-envelope"></i> www.eshopper.000webhost.com</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-sm-6">
+						<div class="social-icons pull-right">
+							<ul class="nav navbar">
+								<li><a href="#"><i class="fa fa-facebook"></i></a></li>
+								<li><a href="#"><i class="fa fa-twitter"></i></a></li>
+								<li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+								<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+								<li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div><!--/header_top-->
+
+		<div class="header-middle"><!--header-middle-->
+			<div class="container">
+				<div class="row">
+					<div class="col-md-4 clearfix">
+						<div class="logo pull-left">
+							<a href="/home"><img src="{{ url_for('static',filename='images/home/logo.png')}}" alt="" /></a>
+							<small class="col-md-8 clearfix">&nbsp;&nbsp;<br> welcome &nbsp; {{ name }}</small>
+						</div>
+
+					</div>
+					<div class="col-md-8 clearfix">
+						<div class="shop-menu clearfix pull-right">
+							<ul class="nav navbar">
+								{% if session['user'] %}
+								<li><a href="/account"><i class="fa fa-user"></i> Account</a></li>
+								<li><a href="/wishlist1"><i class="fa fa-star"></i> Wishlist</a></li>
+								<li><a href="/cart1"><i class="fa fa-shopping-cart"></i> Cart</a></li>
+								<li><a href="/help"><i class="fa fa-crosshairs"></i>Help </a></li>
+								<li><a href="/logout"><i class="fa fa-lock"></i> Logout</a></li>
+								{% else %}
+								<li><a href="/account"><i class="fa fa-user"></i> Account</a></li>
+								<li><a href="/wishlist1"><i class="fa fa-star"></i> Wishlist</a></li>
+								<li><a href="/help"><i class="fa fa-crosshairs"></i>Help</a></li>
+								<li><a href="/register"><i class="fa fa-shopping-cart"></i>Register</a></li>
+								<li><a href="/login"><i class="fa fa-lock"></i> Login</a></li>
+								{% endif %}
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div><!--/header-middle-->
+
+		<div class="header-bottom"><!--header-bottom-->
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-9">
+						<div class="navbar-header">
+							<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+						</div>
+						<div class="mainmenu pull-left">
+							<ul class="nav navbar-nav collapse navbar-collapse">
+								<li><a href="/home" class="active">Home</a></li>
+								<li class="dropdown"><a href="#">Shop<i class="fa fa-angle-down"></i></a>
+                                    <ul role="menu" class="sub-menu">
+                                        <li><a href="/chatbot">Chatbot</a></li>
+										<li><a href="product-details.html">Product Details</a></li>
+										<li><a href="checkout.html">Checkout</a></li>
+										<li><a href="/cart1">Cart</a></li>
+										<li><a href="/login">Login</a></li>
+                                    </ul>
+                                </li>
+								<li class="dropdown"><a href="/myorder1">MyOrders</></a>
+
+                                </li>
+								<li><a href="/contact">Contact</a></li>
+								<li><a href="404.html">About</a></li>
+
+							</ul>
+						</div>
+					</div>
+					<div class="col-sm-3">
+
+					<form class="example" method="post">
+					  <input type="text" placeholder="Search.." name="search" id="search"6>
+                      <button type="submit"><i class="fa fa-search" ></i></button>
+                      </form>
+
+					</div>
+				</div>
+			</div>
+		</div><!--/header-bottom-->
+	</header><!--/header-->
+    </header><!--/header-->
+                                <div class="container">
+                                    
+    <article class="card">
+        <header class="card-header"> My Orders / Tracking </header>
+        <div class="card-body">
+            <h6>Order ID: OD45345345435</h6>
+            <article class="card">
+                <div class="card-body row">
+                    <div class="col"> <strong>Estimated Delivery time:</strong> <br>29 nov 2019 </div>
+                    <div class="col"> <strong>Shipping BY:</strong> <br> E-Shopper, | <i class="fa fa-phone"></i> +1598675986 </div>
+                    <div class="col"> <strong>Status:</strong> <br> 
+                    {% if myorder.status == 'placed order' %}
+                    Order confirmed
+                    {% elif myorder.status == 'order packed' %}
+                    Picked by courier
+                    {% elif myorder.status == 'order shipped' %} 
+                    Picked by courier
+                    {% else %}
+                    Order Delivered
+                    {% endif %}
+                    </div>
+                    <div class="col"> <strong>Tracking #:</strong> <br> BD045903594059 </div>
+                </div>
+            </article>
+            <div class="track">
+                {% if myorder.status == 'placed order' %}
+                <div class="step active"> <span class="icon"> <i class="fa fa-check"></i> </span> <span class="text">Order confirmed</span> </div>
+                <div class="step"> <span class="icon"> <i class="fa fa-user"></i> </span> <span class="text"> Picked by courier</span> </div>
+                <div class="step"> <span class="icon"> <i class="fa fa-truck"></i> </span> <span class="text"> On the way </span> </div>
+                <div class="step "> <span class="icon"> <i class="fa fa-gift"></i> </span> <span class="text">Ready for pickup</span> </div>
+                {% elif myorder.status == 'order packed' %}
+                 <div class="step active"> <span class="icon"> <i class="fa fa-check"></i> </span> <span class="text">Order confirmed</span> </div>
+                <div class="step active"> <span class="icon"> <i class="fa fa-user"></i> </span> <span class="text"> Picked by courier</span> </div>
+                <div class="step"> <span class="icon"> <i class="fa fa-truck"></i> </span> <span class="text"> On the way </span> </div>
+                <div class="step "> <span class="icon"> <i class="fa fa-gift"></i> </span> <span class="text">Ready for pickup</span> </div>
+                {% elif myorder.status == 'order shipped' %}
+                 <div class="step active"> <span class="icon"> <i class="fa fa-check"></i> </span> <span class="text">Order confirmed</span> </div>
+                <div class="step active"> <span class="icon"> <i class="fa fa-user"></i> </span> <span class="text"> Picked by courier</span> </div>
+                <div class="step active"> <span class="icon"> <i class="fa fa-truck"></i> </span> <span class="text"> On the way </span> </div>
+                <div class="step "> <span class="icon"> <i class="fa fa-gift"></i> </span> <span class="text">Ready for pickup</span> </div>
+                {% else %}
+                 <div class="step active"> <span class="icon"> <i class="fa fa-check"></i> </span> <span class="text">Order confirmed</span> </div>
+                <div class="step active"> <span class="icon"> <i class="fa fa-user"></i> </span> <span class="text"> Picked by courier</span> </div>
+                <div class="step active"> <span class="icon"> <i class="fa fa-truck"></i> </span> <span class="text"> On the way </span> </div>
+                <div class="step active"> <span class="icon"> <i class="fa fa-gift"></i> </span> <span class="text">Order Delivered</span> </div>
+                {% endif %}
+            </div>
+            <hr>
+            <div class="card-box mb-30">
+                <h2 style="color: orange" class="h4 pd-20">Products</h2>
+                
+                <form align="center" method="post">
+                <table class="data-table table nowrap">
+                    <thead>
+                        <tr>
+                            <th class="table-plus datatable-nosort">Product Image</th>
+                            <th>Product Name</th>
+                            <th>Product Price</th>
+                            <th>Total Qty</th>
+                            <th> Total Amount</th>
+                                                    
+                            <th class="datatable-nosort">Product Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        {% set fname = 'images/product/' + myorder.image %}
+                        <tr>
+                            <td class="table-plus">
+                                <a href="/productname/{{myorder.productid}}" ><img src="{{ url_for('static',filename=fname)}}" width="100" height="100" alt=""></a>
+                            </td>
+                            <td>
+                                <h5 class="font-16">{{myorder.productname}}</h5>
+
+                            </td>
+                            <td>₹{{myorder.productprice}}</td>
+                            <td>{{myorder.quantity}}</td>
+                            
+                            <td>₹{{myorder.total}}</td>
+                            <td>
+                                <div class="dropdown">
+                                    <a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+                                        <i class="dw dw-more"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+                                        <a class="dropdown-item" href="/productname/{{myorder.sno}}"><i class="dw dw-eye"></i> View</a>
+                                        <a class="dropdown-item" href="/delete_order/{{myorder.sno}}"><i class="dw dw-delete-3"></i> Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+                </form>
+            </div>
+            </ul>
+           
+        </div>
+    </article>
+</div>
+                                <script type='text/javascript' src='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js'></script>
+                                <script type='text/javascript'></script>
+                                </body>
+                            </html>

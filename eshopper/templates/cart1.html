@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+{% block body %}
+
+	<section id="cart_items">
+		<div class="container">
+			<div class="breadcrumbs">
+				<ol class="breadcrumb">
+				  <li><a href="/home">Home</a></li>
+				  <li class="active">Cart</li>
+				</ol>
+			</div><!--/breadcrums-->
+
+			<div class="review-payment">
+				<h2>Review & Payment</h2>
+			</div>
+
+			<div class="table-responsive cart_info">
+				<table class="table table-condensed">
+					<thead>
+						<tr class="cart_menu">
+							<td class="image">Item</td>
+							<td class="description"></td>
+							<td class="price">Price</td>
+							<td class="quantity">Quantity</td>
+							<td class="total">Total</td>
+							<td></td>
+						</tr>
+					</thead>
+					{% for cart1 in cart1 %}
+						{% set fname = 'images/product/' + cart1.image %}
+					<tbody>
+
+						<tr>
+							<td class="cart_product">
+								<a href=""><img src="{{ url_for('static',filename=fname)}}" height="150" width="150" alt=""></a>
+							</td>
+							<td class="cart_description">
+								<h4><a href="">{{cart1.productname}}</a></h4>
+								<p>{{cart1.categoryid}}</p>
+							</td>
+							<td class="cart_price">
+								<p>{{cart1.productprice}}</p>
+							</td>
+							<td class="cart_quantity">
+								<div class="cart_quantity_button">
+									<a class="cart_quantity_up" href="/inc/{{cart1.productid}}"> + </a>
+									<input class="cart_quantity_input" type="text" name="quantity" value="{{cart1.quantity}}" autocomplete="off" disabled contenteditable="false" size="2">
+									<a class="cart_quantity_down" href="/dec/{{cart1.productid}}"> - </a>
+								</div>
+							</td>
+							<td class="cart_total">
+								<p class="cart_total_price">{{cart1.total}}</p>
+							</td>
+							<td class="cart_delete">
+								<a class="cart_quantity_delete" href="/delete/{{cart1.sno}}"><i class="fa fa-times"></i></a>
+							</td>
+						</tr>
+						{% endfor %}
+
+
+
+						<tr>
+							<td colspan="4">&nbsp;</td>
+							<td colspan="2">
+								<table class="table table-condensed total-result">
+									<tr>
+										<td>products price</td>
+										<td>₹{{sup_total}}</td>
+									</tr>
+									<tr>
+										<td>Tax</td>
+										<td>₹{{ total_tax }}</td>
+									</tr>
+									<tr class="shipping-cost">
+										<td>Shipping Cost</td>
+										<td>₹40</td>
+									</tr>
+									<tr>
+										<td>Total</td>
+										<td><span>₹{{grand_total}}</span></td>
+									</tr>
+									<tr>
+										<td colspan="2"><center><a class="btn btn-primary" href="/checkout1">Place Order</a></center></td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+		</div>
+	</section> <!--/#cart_items-->
+
+	
+ {% endblock %}

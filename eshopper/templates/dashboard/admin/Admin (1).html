@@ -1,0 +1,144 @@
+
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Welcome back <div class="weight-600 font-30 text-blue">Rion </div>
+						</h4>
+						
+						<a href="/admin_employee"> <button type="button" class="btn btn-info" >Employee</button></a>&nbsp; &nbsp; &nbsp;
+						 <a href="/admin_seller"> <button type="button" class="btn btn-warning">Supplier</button></a> &nbsp; &nbsp; &nbsp;
+						 <a href="/adm_promotion"> <button type="button" class="btn btn-primary">Promotions</button></a>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="row">
+				<div class="col-xl-3 mb-30">
+					<div class="card-box height-100-p widget-style1">
+						<div class="d-flex flex-wrap align-items-center">
+							<div class="progress-data">
+								<div id="chart"></div>
+							</div>
+							<a href="/adm_profit"><div class="widget-data">
+								<div class="h4 mb-0">80%</div>
+								<div class="weight-600 font-14">Profit</div>
+							</div></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-xl-3 mb-30">
+					<div class="card-box height-100-p widget-style1">
+						<div class="d-flex flex-wrap align-items-center">
+							<div class="progress-data">
+								<div id="chart2"></div>
+							</div>
+							<a href="/adm_product_page"><div class="widget-data">
+								<div class="h4 mb-0">70%</div>
+								<div class="weight-600 font-14">Product</div>
+							</div></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-xl-3 mb-30">
+					<div class="card-box height-100-p widget-style1">
+						<div class="d-flex flex-wrap align-items-center">
+							<div class="progress-data">
+								<div id="chart3"></div>
+							</div>
+							<a href="/adm_user"><div class="widget-data">
+							<div class="h4 mb-0">4,350</div>
+								<div class="weight-600 font-14">User</div>
+							</div></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-xl-3 mb-30">
+					<div class="card-box height-100-p widget-style1">
+						<div class="d-flex flex-wrap align-items-center">
+							<div class="progress-data">
+								<div id="chart4"></div>
+							</div>
+							<a href="/offer_page"><div class="widget-data">
+								<div class="h4 mb-0">85%</div>
+								<div class="weight-600 font-14">Offers</div>
+							</div></a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xl-8 mb-30">
+					<div class="card-box height-100-p pd-20">
+						<h2 class="h4 mb-20">Activity</h2>
+						<div id="chart5"></div>
+					</div>
+				</div>
+				<div class="col-xl-4 mb-30">
+					<div class="card-box height-100-p pd-20">
+						<h2 class="h4 mb-20">Lead Target</h2>
+						<div id="chart6"></div>
+					</div>
+				</div>
+			</div>
+			<div class="card-box mb-30">
+				<h2 class="h4 pd-20">Best Selling Products</h2>
+				<table class="data-table table nowrap">
+					<thead>
+						<tr>
+							<th class="table-plus datatable-nosort">Product</th>
+							<th>Productid</th>
+							<th>Name</th>
+							<th>Price</th>
+							<th>Oty</th>
+							<th>Total</th>
+							<th class="datatable-nosort">Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for pur in pur %}
+						{% set fname = 'images/product/' + pur.image %}
+						<tr>
+							<td class="table-plus">
+								<img src="{{ url_for('static',filename=fname)}}" width="70" height="70" alt="">
+							</td>
+
+							<td>{{pur.productid}}</td>
+							<td>{{pur.productname}}</td>
+							<td>{{pur.productprice}}</td>
+							<td>{{pur.quantity}}</td>
+							<td>{{pur.total}}</td>
+							<td>
+								<div class="dropdown">
+									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+										<i class="dw dw-more"></i>
+									</a>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+										<a class="dropdown-item" href="#"><i class="dw dw-eye"></i> View</a>
+										<a class="dropdown-item" href="#"><i class="dw dw-edit2"></i> Edit</a>
+										<a class="dropdown-item" href="#"><i class="dw dw-delete-3"></i> Delete</a>
+									</div>
+								</div>
+							</td>
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+
+		</div>
+
+	</div>
+			
+ {% endblock %}

@@ -1,0 +1,72 @@
+{% extends "dashboard/supplier/sup_layout.html" %}
+{% block body %}
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="vendors/images/banner-img.png" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Supplier <div class="weight-600 font-30 text-blue">Order </div>
+						</h4>
+						
+					</div>
+				</div>
+			</div>
+	   <div class="mobile-menu-overlay"></div>
+	   <div class="card-box mb-30">
+			
+				<h2 class="h4 pd-20">Product List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>Product ID</th>
+							<th>Product Name</th>
+							<th>Brand</th>
+							<th>Price</th>
+							<th>Category Name</th>
+							<th>Stock</th>
+							<th>Action</th>
+							
+						</tr>
+					
+					<tbody>
+					    <tr>
+							<td>27</td>
+							<td> LG 65UM7290PTD Smart Television</td>
+							<td>LG</td>
+							<td>4553</td>
+							<td>tv</td>
+							<td><div class="col-sm-12 col-md-10">
+								<input class="form-control" placeholder="Enter Stock" type="number" required>
+							</div></td>
+							<td>
+							  <button type="button" class="btn btn-warning">Supplier Order</button></td>			   
+						</tr>
+						
+						<tr>
+                            <td>28</td>
+							<td>Acnos 7 Friday Analogue Watch</td>
+							<td>Acnos</td>
+							<td>233</td>
+							<td>watch</td>
+							<td><div class="col-sm-12 col-md-10">
+								<input class="form-control" placeholder="Enter Stock" type="number" required>
+							</div></td>
+							<td>
+							  <button type="button" class="btn btn-warning">Supplier Order</button></td>		
+						</tr>
+						
+						
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+			
+			
+	</div>
+	   
+ {% endblock %}
