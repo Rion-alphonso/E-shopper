@@ -1,0 +1,205 @@
+<!doctype html>
+                        <html>
+                            <head>
+                                <meta charset='utf-8'>
+                                <meta name='viewport' content='width=device-width, initial-scale=1'>
+                                <title>suppier register</title>
+                                <link href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css' rel='stylesheet'>
+                                <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.0.3/css/font-awesome.css' rel='stylesheet'>
+                                <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='supplier/style3.css')}}">
+								<script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+                                <body>
+			
+
+<form method="post">
+
+			<section class="h-100 h-custom gradient-custom-2">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-12">
+        <div class="card card-registration card-registration-2" style="border-radius: 15px;">
+          <div class="card-body p-0">
+            <div class="row g-0">
+              <div class="col-lg-6">
+                <div class="p-5">
+                  <h3 class="fw-normal mb-5" style="color: #4835d4;">Supplier Infomation</h3>
+
+                  
+
+                  <div class="row">
+                    <div class="col-md-6 mb-4 pb-2">
+
+                      <div class="form-outline">
+                        <input type="text" id="form3Examplev2" name="firstname" class="form-control form-control-lg" placeholder="First name" required />
+                       
+                      </div>
+
+                    </div>
+                    <div class="col-md-6 mb-4 pb-2">
+
+                      <div class="form-outline">
+                        <input type="text" id="form3Examplev3" name="lastname" class="form-control form-control-lg" placeholder="Last name" required />
+                       
+                      </div>
+
+                    </div>
+                  </div>
+
+                 
+
+                  <div class="mb-4 pb-2">
+                    <div class="form-outline">
+                      <input type="number" id="form3Examplev4" name="phone" class="form-control form-control-lg" placeholder="Phone Number" required />
+                      
+                    </div>
+                  </div>
+				  <div class="mb-4 pb-2">
+                    <div class="form-outline">
+                      <input type="email" id="form3Examplev4" name="email" class="form-control form-control-lg" placeholder="Email ID" required />
+                      
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-4 pb-2 mb-md-0 pb-md-0">
+
+                      <div class="form-outline">
+                        <input type="password" id="form3Examplev5" name="password" class="form-control form-control-lg" placeholder="Enter Password" required />
+                        
+                      </div>
+
+                    </div>
+					<div class="col-md-6 mb-4 pb-2 mb-md-0 pb-md-0">
+
+                      <div class="form-outline">
+                        <input type="password" id="form3Examplev5"  name="confirmpassword" class="form-control form-control-lg" placeholder="Confirm Password" required />
+                       
+                      </div>
+
+                    </div>
+                    
+                  </div><br><br>
+				 
+						 <a href="sup_register.html"> <button type="button" class="btn btn-primary">Back to Login</button></a>
+
+                </div>
+              </div>
+              <div class="col-lg-6 bg-indigo text-white">
+                <div class="p-5">
+                  <h3 class="fw-normal mb-5">Company Details</h3>
+
+                  <div class="mb-4 pb-2">
+                    <div class="form-outline form-white">
+                      <input type="text" id="form3Examplea2"  name="comname" class="form-control form-control-lg" placeholder="Company Name" required />
+                     
+                    </div>
+                  </div>
+
+                  <div class="mb-4 pb-2">
+                    <div class="form-outline form-white">
+                      <input type="text" id="form3Examplea3" name="comaddress" class="form-control form-control-lg" placeholder="Company Address" required />
+                      
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-5 mb-4 pb-2">
+
+                      <div class="form-outline form-white">
+                        <input type="text" id="form3Examplea4" name="city" class="form-control form-control-lg" placeholder="City" required />
+                        
+                      </div>
+
+                    </div>
+                    <div class="col-md-7 mb-4 pb-2">
+
+                      <div class="form-outline form-white">
+                        <select class="form-control form-control-lg" name="state" id="form3Examplea6" required>
+                        <option selected="selected">State</option>
+                        <option>karnataka</option>
+						<option>Kerala</option>
+
+                      </select>
+                      </div>
+
+                    </div>
+					 <div class="col-md-5 mb-4 pb-2">
+
+                      <div class="form-outline form-white">
+                        <input type="text" id="form3Examplea4" name="pincode" class="form-control form-control-lg" placeholder="Pincode" required />
+                        
+                      </div>
+
+                    </div>
+					
+                  </div>
+
+                  <div class="mb-4 pb-2">
+                    <div class="form-outline form-white">
+                      <select id="form3Examplea7" name="bank" class="form-control form-control-lg" required >
+                       <option value="" selected disabled>--Please select your Bank--</option>
+                       <option>HDFC Bank</option>
+                                <option>State Bank of India</option>
+                                <option>ICICI Bank</option>
+                                <option>Axis Bank</option>
+                                <option>Kotak Mahindra Bank</option>
+                                <option>IndusInd Bank</option>
+                                <option>Yes Bank</option>
+                                <option>Union Bank</option>
+                                <option>Canara Bank</option>
+                                <option>Karnataka Bank</option>
+                      </select>
+                      
+                    </div>
+                  </div>
+				  <div class="mb-4 pb-2">
+                    <div class="form-outline form-white">
+                      <div class="form-outline form-white">
+                        <input type="text" id="form3Examplea4" name="acc_hol_name" class="form-control form-control-lg" placeholder="Account Holder Name" required />
+                        
+                      
+                    </div>
+                  </div></div>
+				  <div class="mb-4 pb-2">
+                    <div class="form-outline form-white">
+                      <div class="form-outline form-white">
+                        <input type="number" id="form3Examplea4" name="accno" class="form-control form-control-lg" placeholder="Account Number" required />
+                        
+                      
+                    </div>
+                  </div></div>
+
+                   <div class="mb-4 pb-2">
+                    <div class="form-outline form-white">
+                      <div class="form-outline form-white">
+                        <input type="number" id="form3Examplea4" name="ifsc" class="form-control form-control-lg" placeholder="IFSC Code" required />
+                        
+                      
+                    </div>
+                  </div>
+
+                   </div>
+
+<center><button align="center" type="submit"  id="form3Examplea7" class="btn btn-lg btn-warning" data-mdb-ripple-color="dark">Register</button></center>
+                  
+
+                 </div>
+                    <br>
+					 <div class="col-md-4 mb-6 pb-2">
+
+                      <div class="form-outline form-white" align="center">
+
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  </div>
+</section></form>
+                                </body>
+                            </html>

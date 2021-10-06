@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<!-- Basic Page Info -->
+	<meta charset="utf-8">
+	<title>Admin Dashboard</title>
+
+	<!-- Site favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static',filename='dashboard/vendors/images/apple-touch-icon.png')}}">
+	<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static',filename='dashboard/vendors/images/favicon-32x32.png')}}">
+	<link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static',filename='dashboard/vendors/images/favicon-16x16.png')}}">
+
+	<!-- Mobile Specific Metas -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<!-- Google Font -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<!-- CSS -->
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='dashboard/vendors/styles/core.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='dashboard/vendors/styles/icon-font.min.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='dashboard/src/plugins/jquery-steps/jquery.steps.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='dashboard/vendors/styles/style.css')}}">
+
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-119386393-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-119386393-1');
+	</script>
+</head>
+
+<body class="login-page">
+	<div class="login-header box-shadow">
+		<div class="container-fluid d-flex justify-content-between align-items-center">
+			<div class="brand-logo">
+				<a href="login.html">
+					<img src="{{ url_for('static',filename='dashboard/vendors/images/logo.png')}}" alt="">
+				</a>
+			</div>
+			<div class="login-menu">
+				<ul>
+					<li><a href="login.html">Login</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="register-page-wrap d-flex align-items-center flex-wrap justify-content-center">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-md-6 col-lg-7">
+					<img src="{{ url_for('static',filename='dashboard/vendors/images/register-page-img.png')}}" alt="">
+				</div>
+				<div class="col-md-6 col-lg-5">
+					<div class="register-box bg-white box-shadow border-radius-10">
+						<div class="wizard-content">
+							<form class="tab-wizard2 wizard-circle wizard" method="post">
+								<h5>Basic Account Credentials</h5>
+								<section>
+									<div class="form-wrap max-width-600 mx-auto">
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">Email Address</label>
+											<div class="col-sm-8">
+												<input type="email" name="email" class="form-control">
+											</div>
+										</div>
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">Phone</label>
+											<div class="col-sm-8">
+												<input type="text" name="phone" class="form-control">
+											</div>
+										</div>
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">Password</label>
+											<div class="col-sm-8">
+												<input type="password" name="password" class="form-control">
+											</div>
+										</div>
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">Confirm Password</label>
+											<div class="col-sm-8">
+												<input type="password" name="confirmpassword" class="form-control">
+											</div>
+										</div>
+									</div>
+								</section>
+								<!-- Step 2 -->
+								<h5>Personal Information</h5>
+								<section>
+									<div class="form-wrap max-width-600 mx-auto">
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">Full Name</label>
+											<div class="col-sm-8">
+												<input type="text" name="name" class="form-control">
+											</div>
+										</div>
+										<div class="form-group row align-items-center">
+											<label class="col-sm-4 col-form-label">Gender</label>
+											<div class="col-sm-8">
+												<div class="custom-control custom-radio custom-control-inline pb-0">
+													<input type="radio" id="male" name="gender" value="male" class="custom-control-input">
+													<label class="custom-control-label" for="male">Male</label>
+												</div>
+												<div class="custom-control custom-radio custom-control-inline pb-0">
+													<input type="radio" id="female" name="gender" value="female" class="custom-control-input">
+													<label class="custom-control-label" for="female">Female</label>
+												</div>
+											</div>
+										</div>
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">City</label>
+											<div class="col-sm-8">
+												<input type="text" name="city" class="form-control">
+											</div>
+										</div>
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">State</label>
+											<div class="col-sm-8">
+												<input type="text" name="state" class="form-control">
+											</div>
+										</div>
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">Country</label>
+											<div class="col-sm-8">
+												<input type="text" name="country" class="form-control">
+											</div>
+										</div>
+									</div>
+								</section>
+								<!-- Step 3 -->
+								<h5>Payment Method & Info</h5>
+								<section>
+									<div class="form-wrap max-width-600 mx-auto">
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label"> select Your bank </label>
+											<div class="col-sm-8">
+												<select class="form-control selectpicker" name="bank" title="Select Card Type">
+													<option value="" selected disabled>--Please select your Bank--</option>
+													<option>HDFC Bank</option>
+													<option>State Bank of India</option>
+													<option>ICICI Bank</option>
+													<option>Axis Bank</option>
+													<option>Kotak Mahindra Bank</option>
+													<option>IndusInd Bank</option>
+													<option>Yes Bank</option>
+													<option>Union Bank</option>
+													<option>Canara Bank</option>
+													<option>Karnataka Bank</option>
+												</select>
+											</div>
+										</div>
+										<div class="form-group row align-items-center">
+											<label class="col-sm-4 col-form-label">Account Holder Name</label>
+											<div class="col-sm-8">
+												<input type="text" name="accname" class="form-control">
+											</div>
+										</div>
+										<div class="form-group row align-items-center">
+											<label class="col-sm-4 col-form-label">Account Number</label>
+											<div class="col-sm-8">
+												<input type="text" name="accno" class="form-control">
+											</div>
+										</div>
+										<div class="form-group row">
+											<label class="col-sm-4 col-form-label">IFSC Code</label>
+											<div class="col-sm-3">
+												<input type="text" name="ifsc" class="form-control">
+											</div>
+										</div>
+
+									</div>
+								</section>
+								<!-- Step 4 -->
+								<h5>Company Information</h5>
+								<section>
+									<div class="form-wrap max-width-600 mx-auto">
+
+
+												<div class="row">
+													<div class="col-sm-4 weight-600">Company Email Address</div>
+													<input type="email" name="comemail" class="form-control">
+												</div>
+
+
+												<div class="row">
+													<div class="col-sm-4 weight-600">Phone Number</div>
+													<input type="text" name="comphone" class="form-control">
+												</div>
+
+												<div class="row">
+													<div class="col-sm-4 weight-600">Company Name</div>
+													<input type="text" name="comname" class="form-control">
+												</div>
+
+												<div class="row">
+													<div class="col-sm-4 weight-600">Company Address</div>
+													<input type="text" name="comaddress" class="form-control">
+												</div>
+
+										<div class="custom-control custom-checkbox mt-4">
+											<input type="checkbox" class="custom-control-input" id="customCheck1">
+											<label class="custom-control-label" for="customCheck1">I have read and agreed to the terms of services and privacy policy</label>
+										</div>
+									</div>
+								</section>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- success Popup html Start -->
+	<button type="submit" id="success-modal-btn" hidden data-toggle="modal" data-target="#success-modal" data-backdrop="static">Launch modal</button>
+	<div class="modal fade" id="success-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered max-width-400" role="document">
+			<div class="modal-content">
+				<div class="modal-body text-center font-18">
+					<h3 class="mb-20">Form Submitted!</h3>
+					<div class="mb-30 text-center"><img src="{{ url_for('static',filename='dashboard/vendors/images/success.png')}}"></div>
+					Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+				</div>
+				<div class="modal-footer justify-content-center">
+					<button type="submit" class="btn btn-primary">Done</button>
+				</div>
+			</div>
+			</form>
+		</div>
+	</div>
+	<!-- success Popup html End -->
+	<!-- js -->
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/core.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/script.min.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/process.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/layout-settings.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/src/plugins/jquery-steps/jquery.steps.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/steps-setting.js')}}"></script>
+</body>
+
+</html>

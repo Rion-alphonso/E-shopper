@@ -1,0 +1,60 @@
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Product <div class="weight-600 font-30 text-blue">Offer</div>
+						</h4>
+
+
+						&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; <a href="/add_offer"> <button type="button" class="btn btn-warning">Set Offer</button></a>
+					</div>
+				</div>
+			</div>
+			<div class="card-box mb-30">
+			<h2 class="h4 pd-20">Product List</h2>
+				<table class="data-table table nowrap">
+
+						<tr>
+							<th>Product ID</th>
+							<th>Product Name</th>
+							<th>Price</th>
+							<th>Brand</th>
+							<th>Category</th>
+							<th>Total</th>
+							<th>Offer</th>
+
+						</tr>
+
+					<tbody>
+					       {% for pro in pro %}
+					<tr>
+							<td>{{pro.productid}}</td>
+							<td>{{pro.productname[0:25]}}</td>
+							<td>{{pro.productprice}}</td>
+
+							<td>{{pro.brand}}</td>
+							<td>{{pro.categoryname}}</td>
+							<td>{{pro.total}}</td>
+                            <td> <a href="/offer_page/{{ pro.productid }}" class="btn btn-success">Set Offer</a></td>
+
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+
+		</div>
+
+	</div>
+	 {% endblock %}

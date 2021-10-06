@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<!-- Basic Page Info -->
+	<meta charset="utf-8">
+	<title>DeskApp - Bootstrap Admin Dashboard HTML Template</title>
+
+	<!-- Site favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static',filename='dashboard/vendors/images/apple-touch-icon.png')}}">
+	<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static',filename='dashboard/vendors/images/favicon-32x32.png')}}">
+	<link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static',filename='dashboard/vendors/images/favicon-16x16.png')}}">
+
+	<!-- Mobile Specific Metas -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<!-- Google Font -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<!-- CSS -->
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='dashboard/vendors/styles/core.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='dashboard/vendors/styles/icon-font.min.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='src/plugins/jquery-steps/jquery.steps.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='dashboard/vendors/styles/style.css')}}">
+
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-119386393-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-119386393-1');
+	</script>
+</head>
+<body>
+	
+
+	
+
+	<div style="background-image: url('log.png');">
+
+	<div align="center" >
+	
+
+	<div class="main-container">
+		
+				
+
+				<div  class="pd-20 card-box mb-30">
+					<div class="clearfix">
+						<h4 class="text-blue h4">Supplier Registration</h4>
+						
+					</div>
+					<div class="wizard-content">
+						<form method="post"  class="tab-wizard wizard-circle wizard">
+							<h5>Personal Info</h5>
+							<section>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="text" class="form-control" placeholder="First Name">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="text" class="form-control" placeholder="Last Name">
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="email" class="form-control" placeholder="Email Address ">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="text" class="form-control" placeholder="Phone Number">
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="pwd" class="form-control" placeholder="Enter Password">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="pwd" class="form-control" placeholder="Confirm Password">
+										</div>
+									</div>
+								</div>
+							</section>
+							<!-- Step 2 -->
+							<h5>Company Address</h5>
+							<section>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="text" class="form-control" placeholder="Company Name">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="text" class="form-control" placeholder="Address">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="text" class="form-control" placeholder="City">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="number" class="form-control" placeholder="Pincode">
+										</div>
+									</div>
+								</div>
+							</section>
+							<!-- Step 3 -->
+							<h5>Payment Method </h5>
+							
+							<section>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<select class="multisteps-form__select form-control">
+                                                      <option selected="selected">Debit Card Type</option>
+                                                      <option value="1">Master card</option>
+													<option value="2">visa card</option>
+													<option value="3">Rupay card</option>
+                      </select>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+
+											<input type="number" class="form-control" placeholder="Credit Card Number">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+
+											<input type="text" class="form-control" placeholder="CVC">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+
+								          <select class="multisteps-form__select form-control">
+											<option selected="selected">Month</option>
+                                                             <option>January</option>
+															<option>February</option>
+															<option>March</option>
+															<option>April</option>
+															<option>May</option>
+															<option>June</option>
+															<option>July</option>
+															<option>August</option>
+															<option>September</option>
+															<option>October</option>
+															<option>November</option>
+															<option>December</option>
+
+                                                         </select>
+											
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+
+											<select class="multisteps-form__select form-control">
+                                               <option selected="selected">Year</option>
+						                            
+						                               <option>2021</option>
+                                                  <option>2020</option>
+															<option>2019</option>
+															<option>2018</option>
+															<option>2017</option>
+															<option>2016</option>
+															<option>2015</option>
+															<option>2014</option>
+															<option>2013</option>
+															<option>2012</option>
+															<option>2011</option>
+															<option>2010</option>
+															<option>2009</option>
+															</select>
+										</div>
+									</div>
+								</div>
+							</section>
+							
+							
+						</form>
+					</div>
+				</div>
+
+				
+					</div>
+				</div>
+
+				
+			</div>
+			
+		</div>
+	</div>
+	<!-- js -->
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/core.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/script.min.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/process.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/layout-settings.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/src/plugins/jquery-steps/jquery.steps.js')}}"></script>
+	<script src="{{ url_for('static',filename='dashboard/vendors/scripts/steps-setting.js')}}"></script>
+</body>
+</html>

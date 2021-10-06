@@ -1,0 +1,52 @@
+
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Welcome back <div class="weight-600 font-30 text-blue">Rion </div>
+						</h4>
+						 <a href="/delete_sup"> <button type="button" class="btn btn-warning">Delete Supplier</button></a> &nbsp; &nbsp; &nbsp;
+						  <a href="/sup_verify"> <button type="button" class="btn btn-success">Autorized Supplier</button></a>
+					</div>
+				</div>
+			</div>
+			<div class="card-box mb-30">
+			<h2 class="h4 pd-20">Supplier List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>Supplier ID</th>
+							<th>Name</th>
+							<th>Email id</th>
+							<th>Company</th>
+							<th>verification</th>
+						</tr>
+					
+					<tbody>
+						{% for sel in sel %}
+						<tr>
+							<td>{{sel.supplier_id}}</td>
+							<td>{{sel.fullname}}</td>
+							<td>{{sel.email}}</td>
+							<td>{{sel.comname}}</td>
+							<td>{{sel.verify}}<td>
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>				
+			</div>
+			
+		</div>
+			
+	</div>
+ {% endblock %}

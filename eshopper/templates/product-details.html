@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Home | E-Shopper</title>
+	<link rel = "icon" href ="{{ url_for('static',filename='images/home/logo1.png')}}" type = "image/x-icon">
+	<link href="{{ url_for('static',filename='css1/bootstrap.min.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css1/font-awesome.min.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css1/prettyPhoto.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css1/price-range.css')}}" rel="stylesheet">
+    <link href="{{ url_for('static',filename='css1/animate.css')}}" rel="stylesheet')}}">
+	<link href="{{ url_for('static',filename='css1/main.css')}}" rel="stylesheet">
+	<link href="{{ url_for('static',filename='css1/hover.css')}}" rel="stylesheet">
+	<link href="{{ url_for('static',filename='css1/responsive.css')}}" rel="stylesheet">
+	 <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css')}}">
+
+</head><!--/head-->
+
+<body>
+	<header id="header"><!--header-->
+		<div id="successMessage" class="col-md-12">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible">
+					<button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                 <center> {{ message }}</center>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+        </div>
+
+		<div class="header_top"><!--header_top-->
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="contactinfo">
+							<ul class="nav nav-pills">
+								<li><a href="#"><i class="fa fa-phone"></i> +91 9845853875</a></li>
+								<li><a href="#"><i class="fa fa-envelope"></i> www.eshopper.000webhost.com</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-sm-6">
+						<div class="social-icons pull-right">
+							<ul class="nav navbar-nav">
+								<li><a href="#"><i class="fa fa-facebook"></i></a></li>
+								<li><a href="#"><i class="fa fa-twitter"></i></a></li>
+								<li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+								<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+								<li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div><!--/header_top-->
+
+		<div class="header-middle"><!--header-middle-->
+			<div class="container">
+				<div class="row">
+					<div class="col-md-4 clearfix">
+						<div class="logo pull-left">
+							<a href="/home"><img src="{{ url_for('static',filename='images/home/logo.png')}}" alt="" /></a>
+							<small class="col-md-8 clearfix">&nbsp;&nbsp;<br> welcome &nbsp; {{ name }}</small>
+						</div>
+
+					</div>
+					<div class="col-md-8 clearfix">
+						<div class="shop-menu clearfix pull-right">
+							<ul class="nav navbar-nav">
+								{% if session['user'] %}
+								<li><a href="/account"><i class="fa fa-user"></i> Account</a></li>
+								<li><a href="/wishlist1"><i class="fa fa-star"></i> Wishlist</a></li>
+								<li><a href="/cart1"><i class="fa fa-shopping-cart"></i> Cart</a></li>
+								<li><a href="/help"><i class="fa fa-crosshairs"></i>Help </a></li>
+								<li><a href="/logout"><i class="fa fa-lock"></i> Logout</a></li>
+								{% else %}
+								<li><a href="/account"><i class="fa fa-user"></i> Account</a></li>
+								<li><a href="/wishlist1"><i class="fa fa-star"></i> Wishlist</a></li>
+								<li><a href="/help"><i class="fa fa-crosshairs"></i>Help</a></li>
+								<li><a href="/register"><i class="fa fa-shopping-cart"></i>Register</a></li>
+								<li><a href="/login"><i class="fa fa-lock"></i> Login</a></li>
+								{% endif %}
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div><!--/header-middle-->
+
+		<div class="header-bottom"><!--header-bottom-->
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-9">
+						<div class="navbar-header">
+							<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+						</div>
+						<div class="mainmenu pull-left">
+							<ul class="nav navbar-nav collapse navbar-collapse">
+								<li><a href="/home" class="active">Home</a></li>
+								<li class="dropdown"><a href="#">Shop<i class="fa fa-angle-down"></i></a>
+                                    <ul role="menu" class="sub-menu">
+                                        <li><a href="/chatbot">Chatbot</a></li>
+										<li><a href="product-details.html">Product Details</a></li>
+										<li><a href="checkout.html">Checkout</a></li>
+										<li><a href="/cart1">Cart</a></li>
+										<li><a href="/login">Login</a></li>
+                                    </ul>
+                                </li>
+								<li class="dropdown"><a href="/myorder1">MyOrders</></a>
+
+                                </li>
+								<li><a href="/contact">Contact</a></li>
+								<li><a href="404.html">About</a></li>
+
+							</ul>
+						</div>
+					</div>
+					<div class="col-sm-3">
+
+					<form class="example" method="get">
+					  <input type="text" placeholder="Search.." name="search" id="search"6>
+                      <button type="submit"><i class="fa fa-search" ></i></button>
+                      </form>
+
+					</div>
+				</div>
+			</div>
+		</div><!--/header-bottom-->
+	</header><!--/header-->
+	<section>
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-3">
+					<div class="left-sidebar">
+						<h2>Category</h2>
+						<div class="panel-group category-products" id="accordian"><!--category-productsr-->
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title">
+										<a data-toggle="collapse" data-parent="#accordian" href="#sportswear">
+											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
+											<a href="/productcategory/mobilephones">Mobile Phones</a>
+										</a>
+									</h4>
+								</div>
+								<div id="sportswear" class="panel-collapse collapse">
+									<div class="panel-body">
+										<ul>
+											<li><a href="/productbrand/samsung/mobilephones">Samsung </a></li>
+											<li><a href="/productbrand/apple/mobilephones">Apple </a></li>
+											<li><a href="/productbrand/oneplus/mobilephones">OnePlus </a></li>
+											<li><a href="/productbrand/oppo/mobilephones">Oppo</a></li>
+											<li><a href="/productbrand/redmi/mobilephones">Redmi </a></li>
+											<li><a href="/productbrand/realme/mobilephones">Realme </a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title">
+										<a data-toggle="collapse" data-parent="#accordian" href="#mens">
+											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
+											<a href="/productcategory/washingmachine">Washing Machines</a>
+										</a>
+									</h4>
+								</div>
+								<div id="mens" class="panel-collapse collapse">
+									<div class="panel-body">
+										<ul>
+											<li><a href="/productbrand/samsung/washingmachine">samsung</a></li>
+											<li><a href="/productbrand/lg/washingmachine">Lg</a></li>
+											<li><a href="/productbrand/godrej/washingmachine">godrej</a></li>
+											<li><a href="/productbrand/whirlpool/washingmachine">Whirlpool</a></li>
+											<li><a href="/productbrand/onida/washingmachine">Onida</a></li>
+											<li><a href="/productbrand/haier/washingmachine">Haier</a></li>
+											<li><a href="/productbrand/panasonic/washingmachine">Panasonic</a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+
+
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title">
+										<a data-toggle="collapse" data-parent="#accordian" href="#womens">
+											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
+											<a href="/productcategory/AC">Aircondition</a>
+										</a>
+									</h4>
+								</div>
+								<div id="womens" class="panel-collapse collapse">
+									<div class="panel-body">
+										<ul>
+											<li><a href="/productbrand/samsung/AC">Samsung</a></li>
+											<li><a href="/productbrand/lg/AC">Lg</a></li>
+											<li><a href="/productbrand/whirlpool/AC">whirpool</a></li>
+											<li><a href="/productbrand/godrej/AC">godrej</a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/Fridge">REFRIGERATORS</a></h4>
+								</div>
+							</div>
+
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/iron">Iron</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/Watch">Watches</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/earphones">Earphones</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/laptop">Laptops</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/tv">T.v</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/fan">Fans</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/mixer">Mixer</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/cooler">Coolers</a></h4>
+								</div>
+							</div>
+
+						</div><!--/category-products-->
+
+						<div class="brands_products"><!--brands_products-->
+							<h2>Brands</h2>
+							<div class="brands-name">
+								<ul class="nav nav-pills nav-stacked">
+									<li><a href="/productbrand/HP"> <span class="pull-right">(50)</span>HP</a></li>
+									<li><a href="/productbrand/samsung"> <span class="pull-right">(56)</span> Samsung</a></li>
+									<li><a href="/productbrand/lg"> <span class="pull-right">(27)</span>Lg</a></li>
+									<li><a href="/productbrand/Havells"> <span class="pull-right">(32)</span>Havells</a></li>
+									<li><a href="/productbrand/whirlpool"> <span class="pull-right">(5)</span>Whirpool</a></li>
+									<li><a href="/productbrand/sony"> <span class="pull-right">(9)</span>sony</a></li>
+									<li><a href="/productbrand/Anchor"> <span class="pull-right">(4)</span>Anchor</a></li>
+								</ul>
+							</div>
+						</div><!--/brands_products-->
+
+
+						<div class="shipping text-center"><!--shipping-->
+							<img src="{{ url_for('static',filename='images/home/offer (2).jpeg')}}" alt="" width="250"/>
+						</div><!--/shipping-->
+
+
+
+					</div>
+				</div>
+				
+				<div class="col-sm-9 padding-right">
+					<div class="product-details"><!--product-details-->
+						<div class="col-sm-5">
+							<div class="view-product">
+
+						{% set fname = 'images/product/' + product1.image %}
+								<img src="{{ url_for('static',filename=fname)}}" alt="" />
+
+
+							</div>
+
+						</div>
+						<div class="col-sm-7">
+							<div class="product-information"><!--/product-information-->
+								<img src="{{ url_for('static',filename='images/product-details/new.jpg')}}" class="newarrival" alt="" />
+								<h2>{{ product1.productname }}</h2>
+
+								<p>Web ID: {{ product1.categoryid }}</p>
+								<img src="{{ url_for('static',filename='images/product-details/rating.png')}}" alt="" />
+								<br><span>
+									<span>
+									<p style="color: orange"><h3>Price: {{ product1.product_price }}</h3></p></span>
+									<br><br><br><br><label>Quantity:</label>
+									<input type="text" value="1" />
+									{% if product1.stock == 0 %}
+									<button  class="btn btn-fefault cart.secondary" aria-disabled="false" href="">
+										<i class="fa fa-shopping-buy"></i>
+										Buy Now
+									</button>
+									{% else %}
+									<a class="btn btn-fefault cart" aria-disabled="true" href="/buynow/{{product1.productid}}">
+										<i class="fa fa-shopping-buy"></i>
+										Buy Now
+									</a><br><br>
+
+									{% endif %}
+									<br><br><a class="btn btn-default add-to-cart" aria-disabled="true" href="/cart_pro/{{product1.productid}}">
+										<i class="fa fa-shopping-cart"></i>
+										Add to Cart
+									</a>
+									<a class="btn btn-default add-to-cart" aria-disabled="true" href="/wishlist_pro/{{product1.productid}}">
+										<i class="fa fa-shopping-wishlist"></i>
+										Add to Wishlist
+									</a>
+								</span>
+
+								{% if product1.stock == 0 %}
+								<p><b>Availability:</b> <b class=" alert-danger">Out Of Stock</b></p>
+								{% else %}
+								<p><b>Availability:</b> <b class=" alert-success">{{ product1.status }}</b></p>
+								{% endif %}
+								<p><b>Condition:</b><b class=" alert-success"> New</b></p>
+
+								<p><b>Brand:</b> {{ product1.brand }}</p>
+								<p><b>saller:</b> {{ product1.supplier }}</p>
+								<a href=""><img src="{{ url_for('static',filename='images/product-details/share.png')}}" class="share img-responsive"  alt="" /></a>
+							</div><!--/product-information-->
+						</div>
+					</div><!--/product-details-->
+					
+					<div class="category-tab shop-details-tab"><!--category-tab-->
+						<div class="col-sm-12">
+							<ul class="nav nav-tabs">
+								<li class="active"><a href="#details" data-toggle="tab">Details</a></li>
+
+								<li><a href="#reviews" data-toggle="tab">Reviews (5)</a></li>
+							</ul>
+						</div>
+						<div class="tab-content">
+							<div class="tab-pane fade active in" id="details" >
+
+
+												{{ product1.description }}
+
+								</div>
+
+
+							<div class="tab-pane fade " id="reviews" >
+								<div class="col-sm-12">
+									<ul>
+										<li><a href=""><i class="fa fa-user"></i>{{ session['user'] }}</a></li>
+										<li><a href=""><i class="fa fa-clock-o"></i>{{time}}</a></li>
+										<li><a href=""><i class="fa fa-calendar-o"></i>{{date}}</a></li>
+									</ul>
+
+									<p><b>Write Your Review</b></p>
+									
+									<form method="post">
+										<span>
+											<input type="text" name="firstname" placeholder="Your Name"/>
+											<input type="email" name="email" placeholder="Email Address"/>
+										</span>
+										<textarea name="review" ></textarea>
+										<b>Rating: </b> <img src="{{ url_for('static',filename='images/product-details/rating.png')}}" alt="4.3 stars" />
+										<button type="submit" class="btn btn-default pull-right">
+											Submit
+										</button>
+									</form>
+								</div>
+							</div>
+
+						</div>
+					</div><!--/category-tab-->
+<div class="response-area">
+						<h2>RESPONSES</h2>
+						<ul class="media-list">
+							{% for review1 in review1 %}
+							<li class="media">
+
+								<a class="pull-left" href="#">
+									{% set fname = 'images/profile/' + review1.image %}
+									<img class="rounded-circle mt-5" src="{{url_for('static',filename=fname)}}" alt="">
+								</a>
+								<div class="media-body">
+									<ul class="sinlge-post-meta">
+										<li><i class="fa fa-user"></i>{{review1.firstname}}</li>
+										<li><i class="fa fa-home"></i> {{review1.email}}</li>
+										<li><i class="fa fa-calendar"></i> {{review1.date}}</li>
+									</ul>
+									<p>{{review1.review}}.</p>
+									<a class="btn btn-primary" href=""><i class="fa fa-reply"></i>Replay</a>
+								</div>
+							</li>
+							{% endfor %}
+						</ul>
+					</div><!--/Response-area-->
+
+					<div class="recommended_items"><!--recommended_items-->
+						<h2 class="title text-center">RECOMMENDED ITEMS</h2>
+
+						<div id="recommended-item-carousel" class="carousel slide" data-ride="carousel">
+							<div class="carousel-inner">
+								<div class="item active">
+									{% for recommend in recommend %}
+						{% set fname = 'images/product/' + recommend.image %}
+									<div class="col-sm-4">
+										<div class="product-image-wrapper">
+											<div class="single-products">
+												<div class="productinfo text-center">
+													<a href="/productname/{{recommend.productid}}"><img src="{{ url_for('static',filename=fname)}}" alt="" height="230" width="5" /></a>
+													<h2>₹ {{recommend.productprice}}</h2>
+													<a href="/productname/{{recommend.productid}}"><p>{{recommend.productname}}</p></a>
+													<a href="/cart/{{recommend.productid}}" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</a>
+												</div>
+
+											</div>
+										</div>
+									</div>
+									{% endfor %}
+
+									</div>
+
+							</div>
+
+						</div>
+					
+				</div>
+			</div>
+		</div>
+	</section>
+	
+<footer id="footer"><!--Footer-->
+		<div class="footer-top">
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-2">
+						<div class="companyinfo">
+							<h2><span>e</span>-shopper</h2>
+							<p>E-shopper official partner for selling popular products with popular brands</p>
+						</div>
+					</div>
+					<div class="col-sm-7">
+						<div class="col-sm-3">
+							<div class="video-gallery text-center">
+								<a href="#">
+									<div class="iframe-img">
+										<img src="{{ url_for('static',filename='images/cart/samsung.png')}}" alt="" />
+									</div>
+									<div class="overlay-icon">
+										<i class="fa fa-play-circle-o"></i>
+									</div>
+								</a>
+								<p>Official partner</p>
+
+							</div>
+						</div>
+
+						<div class="col-sm-3">
+							<div class="video-gallery text-center">
+								<a href="#">
+									<div class="iframe-img">
+										<img src="{{ url_for('static',filename='images/cart/sony.png')}}" alt="" />
+									</div>
+									<div class="overlay-icon">
+										<i class="fa fa-play-circle-o"></i>
+									</div>
+								</a>
+								<p>Official partner</p>
+
+							</div>
+						</div>
+
+						<div class="col-sm-3">
+							<div class="video-gallery text-center">
+								<a href="#">
+									<div class="iframe-img">
+										<img src="{{ url_for('static',filename='images/cart/oppo.jpg')}}" alt="" />
+									</div>
+									<div class="overlay-icon">
+										<i class="fa fa-play-circle-o"></i>
+									</div>
+								</a>
+								<p>Official partner</p>
+
+							</div>
+						</div>
+
+						<div class="col-sm-3">
+							<div class="video-gallery text-center">
+								<a href="#">
+									<div class="iframe-img">
+										<img src="{{ url_for('static',filename='images/cart/lg.jpg')}}" alt="" />
+									</div>
+									<div class="overlay-icon">
+										<i class="fa fa-play-circle-o"></i>
+									</div>
+								</a>
+								<p>Official partner</p>
+
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="address">
+							<img src="{{ url_for('static',filename='images/home/map.png')}}" alt="" />
+							<p>574116 Shirva karnataka</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-widget">
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-2">
+						<div class="single-widget">
+							<h2>Service</h2>
+							<ul class="nav nav-pills nav-stacked">
+								<li><a href="#">Online Help</a></li>
+								<li><a href="#">Contact Us</a></li>
+								<li><a href="#">Order Status</a></li>
+								<li><a href="#">Change Location</a></li>
+								<li><a href="#">FAQ’s</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-sm-2">
+						<div class="single-widget">
+							<h2>Quock Shop</h2>
+							<ul class="nav nav-pills nav-stacked">
+								<li><a href="#">Mobile Phones</a></li>
+								<li><a href="#">Laptop</a></li>
+								<li><a href="#">T.V</a></li>
+								<li><a href="#">Washing machines</a></li>
+								<li><a href="#">Air condition</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-sm-2">
+						<div class="single-widget">
+							<h2>Policies</h2>
+							<ul class="nav nav-pills nav-stacked">
+								<li><a href="#">Terms of Use</a></li>
+								<li><a href="#">Privecy Policy</a></li>
+								<li><a href="#">Refund Policy</a></li>
+								<li><a href="#">Billing System</a></li>
+								<li><a href="#">Ticket System</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-sm-2">
+						<div class="single-widget">
+							<h2>About Shopper</h2>
+							<ul class="nav nav-pills nav-stacked">
+								<li><a href="#">Company Information</a></li>
+								<li><a href="#">Careers</a></li>
+								<li><a href="#">Store Location</a></li>
+								<li><a href="#">Affillate Program</a></li>
+								<li><a href="#">Copyright</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-sm-3 col-sm-offset-1">
+						<div class="single-widget">
+							<h2>About Shopper</h2>
+							<form action="#" class="searchform">
+								<input type="text" placeholder="Your email address" />
+								<button type="submit" class="btn btn-default"><i class="fa fa-arrow-circle-o-right"></i></button>
+								<p>Get the most recent updates from <br />our site and be updated your self...</p>
+							</form>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<div class="container">
+				<div class="row">
+					<p class="pull-left">Copyright © 2021 E-SHOPPER Inc. All rights reserved.</p>
+
+				</div>
+			</div>
+		</div>
+
+	</footer><!--/Footer-->
+
+
+  <script src="{{ url_for('static',filename='vendor/jquery/jquery.min.js')}}"></script>
+    <script src="{{ url_for('static',filename='vendor/popper.js/umd/popper.min.js')}}"> </script>
+    <script src="{{ url_for('static',filename='vendor/bootstrap/js/bootstrap.min.js')}}"></script>
+    <script src="{{ url_for('static',filename='vendor/jquery.cookie/jquery.cookie.js')}}"> </script>
+    <script src="{{ url_for('static',filename='vendor/waypoints/lib/jquery.waypoints.min.js')}}"> </script>
+    <script src="{{ url_for('static',filename='vendor/jquery.counterup/jquery.counterup.min.js')}}"> </script>
+    <script src="{{ url_for('static',filename='vendor/owl.carousel/owl.carousel.min.js')}}"></script>
+    <script src="{{ url_for('static',filename='vendor/owl.carousel2.thumbs/owl.carousel2.thumbs.min.js')}}"></script>
+    <script src="{{ url_for('static',filename='js/jquery.parallax-1.1.3.js')}}"></script>
+    <script src="{{ url_for('static',filename='vendor/bootstrap-select/js/bootstrap-select.min.js')}}"></script>
+    <script src="{{ url_for('static',filename='vendor/jquery.scrollto/jquery.scrollTo.min.js')}}"></script>
+    <script src="{{ url_for('static',filename='js/front.js')}}"></script>
+    <script src="{{ url_for('static',filename='js1/jquery.js')}}"></script>
+	<script src="{{ url_for('static',filename='js1/bootstrap.min.js')}}"></script>
+	<script src="{{ url_for('static',filename='js1/jquery.scrollUp.min.js')}}"></script>
+	<script src="{{ url_for('static',filename='js1/price-range.js')}}"></script>
+    <script src="{{ url_for('static',filename='js1/jquery.prettyPhoto.js')}}"></script>
+    <script src="{{ url_for('static',filename='js1/main.js')}}"></script>
+    <script type="text/javascript">
+    	     setTimeout(function() {
+    $('#successMessage').fadeOut('fast');
+	}, 2000); // <-- time in milliseconds
+    </script>
+</body>
+</html>

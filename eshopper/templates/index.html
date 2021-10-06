@@ -1,0 +1,463 @@
+{% extends "layout.html" %}
+{% block body %}
+	
+	<section id="slider"><!--slider-->
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-12">
+					<div id="slider-carousel" class="carousel slide" data-ride="carousel">
+						<ol class="carousel-indicators">
+							<li data-target="#slider-carousel" data-slide-to="0" class="active"></li>
+							<li data-target="#slider-carousel" data-slide-to="1"></li>
+							<li data-target="#slider-carousel" data-slide-to="2"></li>
+							<li data-target="#slider-carousel" data-slide-to="3"></li>
+						</ol>
+						
+						<div class="carousel-inner">
+      <div class="item active">
+		  <center><img src="{{ url_for('static',filename='images/images/12.jpg')}}" alt="Los Angeles" style="width:100%;"></center>
+      </div>
+
+      <div class="item">
+        <img src="{{ url_for('static',filename='images/home/slider (1).jpeg')}}" alt="Chicago" style="width:100%;">
+      </div>
+		 <div class="item">
+        <img src="{{ url_for('static',filename='images/home/slider (4).jpeg')}}" alt="New york" style="width:100%;">
+      </div>
+
+      <div class="item">
+        <img src="{{ url_for('static',filename='images/home/slider (7).jpeg')}}" alt="New york" style="width:100%;">
+      </div>
+    </div>
+
+						</div>
+						
+						<a href="#slider-carousel" class="left control-carousel hidden-xs" data-slide="prev">
+							<i class="fa fa-angle-left"></i>
+						</a>
+						<a href="#slider-carousel" class="right control-carousel hidden-xs" data-slide="next">
+							<i class="fa fa-angle-right"></i>
+						</a>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+	</section><!--/slider-->
+	
+	<section>
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-3">
+					<div class="left-sidebar">
+						<h2>Category</h2>
+						<div class="panel-group category-products" id="accordian"><!--category-productsr-->
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title">
+										<a data-toggle="collapse" data-parent="#accordian" href="#sportswear">
+											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
+											<a href="/productcategory/mobilephones">Mobile Phones</a>
+										</a>
+									</h4>
+								</div>
+								<div id="sportswear" class="panel-collapse collapse">
+									<div class="panel-body">
+										<ul>
+											<li><a href="/productbrand/samsung/mobilephones">Samsung </a></li>
+											<li><a href="/productbrand/apple/mobilephones">Apple </a></li>
+											<li><a href="/productbrand/oneplus/mobilephones">OnePlus </a></li>
+											<li><a href="/productbrand/oppo/mobilephones">Oppo</a></li>
+											<li><a href="/productbrand/redmi/mobilephones">Redmi </a></li>
+											<li><a href="/productbrand/realme/mobilephones">Realme </a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title">
+										<a data-toggle="collapse" data-parent="#accordian" href="#mens">
+											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
+											<a href="/productcategory/washingmachine">Washing Machines</a>
+										</a>
+									</h4>
+								</div>
+								<div id="mens" class="panel-collapse collapse">
+									<div class="panel-body">
+										<ul>
+											<li><a href="/productbrand/samsung/washingmachine">samsung</a></li>
+											<li><a href="/productbrand/lg/washingmachine">Lg</a></li>
+											<li><a href="/productbrand/godrej/washingmachine">godrej</a></li>
+											<li><a href="/productbrand/whirlpool/washingmachine">Whirlpool</a></li>
+											<li><a href="/productbrand/onida/washingmachine">Onida</a></li>
+											<li><a href="/productbrand/haier/washingmachine">Haier</a></li>
+											<li><a href="/productbrand/panasonic/washingmachine">Panasonic</a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							
+
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title">
+										<a data-toggle="collapse" data-parent="#accordian" href="#womens">
+											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
+											<a href="/productcategory/AC">Aircondition</a>
+										</a>
+									</h4>
+								</div>
+								<div id="womens" class="panel-collapse collapse">
+									<div class="panel-body">
+										<ul>
+											<li><a href="/productbrand/samsung/AC">Samsung</a></li>
+											<li><a href="/productbrand/lg/AC">Lg</a></li>
+											<li><a href="/productbrand/whirlpool/AC">whirpool</a></li>
+											<li><a href="/productbrand/godrej/AC">godrej</a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/Fridge">REFRIGERATORS</a></h4>
+								</div>
+							</div>
+
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/iron">Iron</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/Watch">Watches</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/earphones">Earphones</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/laptop">Laptops</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/tv">T.v</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/fan">Fans</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/mixer">Mixer</a></h4>
+								</div>
+							</div>
+							<div class="panel panel-default">
+								<div class="panel-heading">
+									<h4 class="panel-title"><a href="/productcategory/cooler">Coolers</a></h4>
+								</div>
+							</div>
+
+						</div><!--/category-products-->
+					
+						<div class="brands_products"><!--brands_products-->
+							<h2>Brands</h2>
+							<div class="brands-name">
+								<ul class="nav nav-pills nav-stacked">
+									<li><a href="/productbrand/apple"> <span class="pull-right">(50)</span>Apple</a></li>
+									<li><a href="/productbrand/samsung"> <span class="pull-right">(56)</span> Samsung</a></li>
+									<li><a href="/productbrand/lg"> <span class="pull-right">(27)</span>Lg</a></li>
+									<li><a href="/productbrand/xiomi"> <span class="pull-right">(32)</span>Xiomi</a></li>
+									<li><a href="/productbrand/whirlpool"> <span class="pull-right">(5)</span>Whirpool</a></li>
+									<li><a href="/productbrand/realme"> <span class="pull-right">(9)</span>Realme</a></li>
+									<li><a href="/productbrand/oppo"> <span class="pull-right">(4)</span>Oppo</a></li>
+								</ul>
+							</div>
+						</div><!--/brands_products-->
+						
+						<div class="price-range"><!--price-range-->
+							<h2>Price Range</h2>
+							<div class="well text-center">
+								 <input type="text" class="span2" value="" data-slider-min="0" data-slider-max="600" data-slider-step="5" data-slider-value="[250,450]" id="sl2" ><br />
+								 <b class="pull-left">$ 0</b> <b class="pull-right">$ 600</b>
+							</div>
+						</div><!--/price-range-->
+						
+						<div class="shipping text-center"><!--shipping-->
+							<img src="{{ url_for('static',filename='images/home/offer (1).jpeg')}}" alt="" width="250"/>
+						</div><!--/shipping--><br><br><br><br><br><br>
+						<div class="shipping text-center"><!--shipping-->
+							<img src="{{ url_for('static',filename='images/home/offer (2).jpeg')}}" alt="" width="250"/>
+						</div><!--/shipping--><br><br><br><br><br><br>
+						<div class="shipping text-center"><!--shipping-->
+							<img src="{{ url_for('static',filename='images/home/offer (2).jpeg')}}" alt="" width="250"/>
+						</div><!--/shipping--><br><br><br><br><br><br>
+						<div class="shipping text-center"><!--shipping-->
+							<img src="{{ url_for('static',filename='images/home/offer (2).jpeg')}}" alt="" width="250"/>
+						</div><!--/shipping--><br><br>
+
+
+					</div>
+				</div>
+				<div class="features_items"><!--features_items-->
+						<h2 class="title text-center">Special Offers</h2>
+						{% for offers in offers %}
+						{% set fname = 'images/product/' + offers.image %}
+						 <div class="col-sm-4">
+							<div class="product-image-wrapper">
+								<div class="single-products">
+										<div class="productinfo text-center">
+											<div class="da-card-photo">
+											<a href="/productname/{{offers.productid}}"><img class="da-card-photo" src="{{ url_for('static',filename=fname)}}" height="250px;" /><br></a>
+											</div>
+											<br><p><a href="/productname/{{offers.productid}}">{{offers.productname}}</a></p>
+											<h5 style="color:black"><del>{{offers.old_price}}</del></h5>	<h2>{{offers.new_price}}</h2>
+											<a href="/buynow/{{offers.productid}}" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Buy Now</a>
+										</div>
+										<div class="product-overlay">
+											<div class="overlay-content">
+
+											</div>
+										</div>
+									</div>
+
+								<div class="choose">
+									<ul class="nav nav-pills nav-justified">
+										<li><a name="wish" value="wish1" href="/wishlist/{{offers.productid}}"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+										<li><a href="/cart/{{offers.productid}}"><i class="fa fa-plus-square"></i>Add to Cart</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+						{% endfor %}
+						<center><div><a href="/offerpage" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>View all</a></div></center>
+						<!--<center><div class="btn btn-default add-to-cart"><a href="/productpage"><button class="btn"id="main-button">view all</button></div></center>-->
+
+						</div>
+						<div></div><hr><br>
+						<!--features_items-->
+
+					<div class="features_items"><!--features_items-->
+						<h2 class="title text-center">Letest Mobile Phones</h2>
+						{% for products in product %}
+						{% set fname = 'images/product/' + products.image %}
+						 <div class="col-sm-4">
+							<div class="product-image-wrapper">
+								<div class="single-products">
+										<div class="productinfo text-center">
+											{% if products.stock > 0 %}
+											<a href="/productname/{{products.productid}}"><img  src="{{ url_for('static',filename=fname)}}" height="250px;" /><br></a>
+											{% else %}
+											<a href="/productname/{{products.productid}}"><img  src="{{ url_for('static',filename=fname)}}" class="image1" height="250px;" /><br></a>
+											<style>
+											.overlay1 {
+											  position: absolute;
+											  bottom: 0;
+											  background: rgb(0, 0, 0);
+											  background: rgba(0, 0, 0, 0.5); /* Black see-through */
+											  color: #f1f1f1;
+											  width: 100%;
+											  transition: .5s ease;
+											  opacity:0;
+											  color: white;
+											  font-size: 20px;
+
+
+
+											  8
+											  padding: 20px;
+											  text-align: center;
+											}
+
+											/* When you mouse over the container, fade in the overlay title */
+											.container:hover .overlay1 {
+											  opacity: 1;
+											}
+											</style>
+											<div class="overlay1">Out of Stock</div>
+											{% endif %}
+											<br><p><a href="/productname/{{products.productid}}">{{products.productname}}</a></p>
+											<a href="/productname/{{products.productid}}"><h2>{{products.product_price}}</h2></a>
+										
+																						<a href="/buynow/{{products.productid}}" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Buy Now</a>
+
+										</div>
+										<div class="product-overlay">
+											<div class="overlay-content">
+
+											</div>
+										</div>
+									</div>
+
+								<div class="choose">
+									<ul class="nav nav-pills nav-justified">
+										{% if products.stock > 0 %}
+										<li><a name="wish" value="wish1" href="/wishlist/{{products.productid}}"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+										<li><a href="/cart/{{products.productid}}" ><i class="fa fa-plus-square disabled"></i>Add to Cart</a></li>
+										{% else %}
+										<li><a name="wish" value="wish1" href="/wishlist/{{products.productid}}"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+										<li><a href="/cart/{{products.productid}}"aria-disabled="true"><i class="fa fa-plus-square"></i>Add to Cart</a></li>
+										{% endif %}
+									</ul>
+								</div>
+							</div>
+						</div>
+						{% endfor %}
+						<center><div><a href="/productpage" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>View all</a></div></center>
+						<!--<center><div class="btn btn-default add-to-cart"><a href="/productpage"><button class="btn"id="main-button">view all</button></div></center>-->
+
+						</div>
+						<div></div><hr><br>
+						<!--features_items-->
+					<div class="col-sm-9 padding-right">
+					<div class="features_items"><!--features_items-->
+						<h2 class="title text-center">Laptops</h2>
+						{% for laptop in laptop %}
+						{% set fname = 'images/product/' + laptop.image %}
+						 <div class="col-sm-4">
+							<div class="product-image-wrapper">
+								<div class="single-products">
+										<div class="productinfo text-center">
+											<a href="/productname/{{laptop.productid}}"> <img  src="{{ url_for('static',filename=fname)}}" height="210px;" /></a>
+											<h2> {{laptop.product_price}}</h2>
+											<p><a href="/productname/{{laptop.productid}}">{{laptop.productname}}</a></p>
+											<a href="/buynow/{{laptop.productid}}" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Buy Now</a>
+										</div>
+										<div class="product-overlay">
+											<div class="overlay-content">
+
+											</div>
+										</div>
+									</div>
+								<div class="choose">
+									<ul class="nav nav-pills nav-justified">
+										<li><a href="/wishlist/{{laptop.productid}}"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+										<li><a href="/cart/{{laptop.productid}}"><i class="fa fa-plus-square"></i>Add to Cart</a></li>
+									</ul>
+								</div>
+							</div>
+						</div></a>
+						{% endfor %}
+						<center><div><a href="/productcategory/laptop" class="btn btn-default add-to-cart" ><i class="fa fa-shopping-cart"></i>View all</a></div></center>
+
+					</div><!--features_items-->
+
+					<div class="features_items"><!--features_items-->
+						<h2 class="title text-center">Smart Watch</h2>
+						{% for Watch in Watch %}
+						{% set fname = 'images/product/' + Watch.image %}
+						 <div class="col-sm-4">
+							<div class="product-image-wrapper">
+								<div class="single-products">
+										<div class="productinfo text-center">
+											<a href="/productname/{{Watch.productid}}"><img  src="{{ url_for('static',filename=fname)}}" height="250px;" /></a>
+											<h2>{{Watch.product_price}}</h2>
+											<a href="/productname/{{Watch.productid}}">{{Watch.productname}}</a></p>
+											<a href="/buynow/{{Watch.productid}}" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Buy Now</a>
+										</div>
+										<div class="product-overlay">
+											<div class="overlay-content">
+
+											</div>
+										</div>
+									</div>
+								<div class="choose">
+									<ul class="nav nav-pills nav-justified">
+										<li><a href="/wishlist/{{Watch.productid}}"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+										<li><a href="/cart/{{Watch.productid}}"><i class="fa fa-plus-square"></i>Add to Cart</a></li>
+									</ul>
+								</div>
+							</div>
+						</div></a>
+						{% endfor %}
+<center><div><a href="/productcategory/Watch" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>View all</a></div></center>
+					
+					</div><!--features_items-->
+				
+					<div class="features_items"><!--features_items-->
+						<h2 class="title text-center">mixer</h2>
+						{% for mixer in mixer %}
+						{% set fname = 'images/product/' + mixer.image %}
+						 <div class="col-sm-4">
+							<div class="product-image-wrapper">
+								<div class="single-products">
+										<div class="productinfo text-center">
+											<a href="/productname/{{mixer.productid}}"><img  src="{{ url_for('static',filename=fname)}}" height="250px" width="200px" /></a>
+											<h2> {{mixer.product_price}}</h2>
+												<a href="/productname/{{mixer.productid}}"></a><p>{{mixer.productname}}</a></p>
+											<a href="/buynow/{{mixer.productid}}" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Buy Now</a>
+										</div>
+										<div class="product-overlay">
+											<div class="overlay-content">
+											</div>
+										</div>
+									</div>
+								<div class="choose">
+									<ul class="nav nav-pills nav-justified">
+										<li><a href="/wishlist/{{mixer.productid}}"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+										<li><a href="/cart/{{mixer.productid}}"><i class="fa fa-plus-square"></i>Add to Cart</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+						{% endfor %}
+<center><div><a href="/productcategory/mixer" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>View all</a></div></center>
+					</div>
+
+						<!--features_items-->
+					
+					
+					
+					<div class="recommended_items"><!--recommended_items-->
+						<h2 class="title text-center">Television</h2>
+						
+						<div id="recommended-item-carousel" class="carousel slide" data-ride="carousel">
+							<div class="carousel-inner">
+								<div class="item active">
+									{% for tv in tv %}
+						{% set fname = 'images/product/' + tv.image %}
+									<div class="col-sm-4">
+										<div class="product-image-wrapper">
+											<div class="single-products">
+												<div class="productinfo text-center">
+													<a href="/productname/{{tv.productid}}"><img src="{{ url_for('static',filename=fname)}}" alt="" /></a>
+													<h2> {{tv.product_price}}</h2>
+													<a href="/productname/{{tv.productid}}"><p>{{tv.productname}}</p></a>
+													<a href="/buynow/{{tv.productid}}" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Buy now</a>
+												</div>
+												<div class="choose">
+									<ul class="nav nav-pills nav-justified">
+										<li><a href="/wishlist/{{tv.productid}}"><i class="fa fa-plus-square"></i>Add to wishlist</a></li>
+										<li><a href="/cart/{{tv.productid}}"><i class="fa fa-plus-square"></i>Add to cart</a></li>
+									</ul>
+								</div>
+											</div>
+										</div>
+									</div>
+									{% endfor %}
+
+									</div>
+
+							</div>
+							 
+						</div>
+					</div><!--/recommended_items-->
+
+<center><div><a href="/productcategory/tv" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>View all</a></div></center>
+
+
+					
+				</div>
+			</div>
+		</div>
+	</section>
+	
+	 {% endblock %}

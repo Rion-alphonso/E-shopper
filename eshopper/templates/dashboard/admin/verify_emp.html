@@ -1,0 +1,60 @@
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Welcome back <div class="weight-600 font-30 text-blue">Rion </div>
+						</h4>
+						
+						 
+					</div>
+				</div>
+			</div>
+			<div class="card-box mb-30">
+			
+				<h2 class="h4 pd-20">Employee List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>Employee ID</th>
+							<th>Name</th>
+							<th>DOB</th>
+							<th>Phone Number</th>
+							<th>Email id</th>
+							<th>Address</th>
+							<th>Action</th>
+						</tr>
+					
+					<tbody>
+					{% for emp in emp %}
+					<tr>
+							<td>{{emp.employee_id}}</td>
+							<td>{{emp.name}}</td>
+							<td>{{emp.date}}</td>
+							
+							<td>{{emp.phone_number}}</td>
+							<td>{{emp.email_id}}</td>
+							<td>{{emp.address}}</td>
+							{% if emp.verify == "verified" %}
+						    <td> <a href="/unverify/{{emp.employee_id}}" class="btn btn-success">verify</a></td>
+							{% else %}
+							<td> <a href="/verify/{{emp.employee_id}}" class="btn btn-secondary">unverified</a></td>
+							{% endif %}
+						</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+			
+	</div>
+ {% endblock %}

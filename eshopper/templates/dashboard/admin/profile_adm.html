@@ -1,0 +1,216 @@
+{% extends "dashboard/admin/adm_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20 xs-pd-20-10">
+			<div class="min-height-200px">
+				<div class="page-header">
+					<div class="row">
+						<div class="col-md-12 col-sm-12">
+							<div class="title">
+								<h4>Profile</h4>
+							</div>
+							<nav aria-label="breadcrumb" role="navigation">
+								<ol class="breadcrumb">
+									<li class="breadcrumb-item"><a href="admin.html">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Profile</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 mb-30">
+						<div class="pd-20 card-box height-100-p">
+							<div class="profile-photo">
+
+								{% set fname = 'images/admin/' + adm.image  %}
+								<img src="{{ url_for('static',filename=fname)}}" alt="" class="avatar-photo"><br>
+
+							</div><br><br>
+							<h5 class="text-center h5 mb-0">Rion Alphonso</h5>
+							<p class="text-center text-muted font-14">Never give up try hard and achive your goal.</p>
+							
+							<div class="profile-info">
+								<h5 class="mb-20 h5 text-blue">Contact Information</h5>
+								<ul>
+									<li>
+										<span>Email Address:</span>
+										{{adm.email}}
+									</li>
+									<li>
+										<span>Phone Number:</span>
+										619-229-0054
+									</li>
+									<li>
+										<span>Country:</span>
+										India
+									</li>
+									<li>
+										<span>Address:</span>
+										1807 Holden Street<br>
+										Shirva-574116
+									</li>
+								</ul>
+							</div>
+							<div class="profile-social">
+								<h5 class="mb-20 h5 text-blue">Social Links</h5>
+								<ul class="clearfix">
+									<li><a href="#" class="btn" data-bgcolor="#3b5998" data-color="#ffffff"><i class="fa fa-facebook"></i></a></li>
+									<li><a href="#" class="btn" data-bgcolor="#1da1f2" data-color="#ffffff"><i class="fa fa-twitter"></i></a></li>
+									<li><a href="#" class="btn" data-bgcolor="#007bb5" data-color="#ffffff"><i class="fa fa-linkedin"></i></a></li>
+									<li><a href="#" class="btn" data-bgcolor="#f46f30" data-color="#ffffff"><i class="fa fa-instagram"></i></a></li>
+									
+								</ul>
+							</div>
+							
+						</div>
+					</div>
+					<div class="col-xl-8 col-lg-8 col-md-8 col-sm-12 mb-30">
+						<div class="card-box height-100-p overflow-hidden">
+							<div class="profile-tab height-100-p">
+								<div class="tab height-100-p">
+									
+										<!-- Setting Tab start -->
+										
+											<div class="profile-setting">
+												<form method="post" enctype="multipart/form-data">
+													<ul class="profile-edit-list row">
+														<li class="weight-500 col-md-6">
+															<h4 class="text-blue h5 mb-20">Personal information</h4>
+															<div class="form-group">
+																<label>First Name</label>
+																<input class="form-control form-control-lg" value="Rion" type="text">
+															</div>
+															<div class="form-group">
+																<label>Last Name</label>
+																<input class="form-control form-control-lg" value="Alphonso" type="text">
+															</div>
+															<div class="form-group">
+																<label>Phone Number</label>
+																<input class="form-control form-control-lg" value="9988777321" type="number">
+															</div>
+															<div class="form-group">
+																<label>Email</label>
+																<input class="form-control form-control-lg" value="admineshoper@gmail.com" type="email">
+															</div>
+															<div class="form-group">
+																<label>Date of birth</label>
+																<input class="form-control form-control-lg" value="18/01/2000" type="text">
+															</div>
+															<div class="form-group">
+																<label>Gender</label>
+																<div class="d-flex">
+																<div selected class="custom-control custom-radio mb-5 mr-20">
+																	<input  type="radio" id="customRadio4" name="customRadio" class="custom-control-input">
+																	<label class="custom-control-label weight-400" for="customRadio4">Male</label>
+																</div>
+																<div class="custom-control custom-radio mb-5">
+																	<input type="radio" id="customRadio5" name="customRadio" class="custom-control-input">
+																	<label class="custom-control-label weight-400" for="customRadio5">Female</label>
+																</div>
+																</div>
+															</div>
+															<div class="form-group">
+																<label>Country</label>
+																<select class="selectpicker form-control form-control-lg" data-style="btn-outline-secondary btn-lg" title="Not Chosen">
+																	<option>United States</option>
+																	<option selected>India</option>
+																	<option>United Kingdom</option>
+																</select>
+															</div>
+															<div class="form-group">
+																<label>State/Province/Region</label>
+																<input class="form-control form-control-lg" value="karnataka" type="text">
+															</div>
+															<div class="form-group">
+																<label>Postal Code</label>
+																<input class="form-control form-control-lg" value="574116" type="text">
+															</div>
+															
+															<div class="form-group">
+																<label>Address</label>
+																<input class="form-control" type="text" value="EShopper near St.Mary's College Shirva, Udupi">
+															</div>
+															<div class="form-group">
+																<label>Change image</label>
+																<input type="file" id="img" name="file1" accept="image/*"><br>
+															</div>
+
+
+
+															<div class="form-group mb-0">
+																<input type="submit" class="btn btn-primary" value="Update Information">
+															</div>
+														</li>
+														<li class="weight-500 col-md-6">
+															<h4 class="text-blue h5 mb-20">Edit Social Media links</h4>
+															<div class="form-group">
+																<label>Facebook URL:</label>
+																<input class="form-control form-control-lg" type="text"  value="https://www.facebook.com/help/2053403608222571" placeholder="Paste your link here">
+															</div>
+															<div class="form-group">
+																<label>Twitter URL:</label>
+																<input class="form-control form-control-lg" type="text" value="https://www.twitter.com/en/using-twitter/tweet-and-moment-url"placeholder="Paste your link here">
+															</div>
+															<div class="form-group">
+																<label>Linkedin URL:</label>
+																<input class="form-control form-control-lg" type="text" value="https://in.linkedin.com/eshopper/prajwal-url" placeholder="Paste your link here">
+															</div>
+															<div class="form-group">
+																<label>Instagram URL:</label>
+																<input class="form-control form-control-lg" type="text" value="https://www.instagram.com/accounts/login/?next=/accounts/remove/request/temporary/" placeholder="Paste your link here">
+															</div>
+															
+															<div class="form-group mb-0">
+																<input type="submit" class="btn btn-primary" value="Save & Update">
+															</div>
+														</li>
+													</ul>
+												</form>
+											</div>
+										</div>
+										<!-- Setting Tab End -->
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+	
+	<script>
+		window.addEventListener('DOMContentLoaded', function () {
+			var image = document.getElementById('image');
+			var cropBoxData;
+			var canvasData;
+			var cropper;
+
+			$('#modal').on('shown.bs.modal', function () {
+				cropper = new Cropper(image, {
+					autoCropArea: 0.5,
+					dragMode: 'move',
+					aspectRatio: 3 / 3,
+					restore: false,
+					guides: false,
+					center: false,
+					highlight: false,
+					cropBoxMovable: false,
+					cropBoxResizable: false,
+					toggleDragModeOnDblclick: false,
+					ready: function () {
+						cropper.setCropBoxData(cropBoxData).setCanvasData(canvasData);
+					}
+				});
+			}).on('hidden.bs.modal', function () {
+				cropBoxData = cropper.getCropBoxData();
+				canvasData = cropper.getCanvasData();
+				cropper.destroy();
+			});
+		});
+	</script>
+ {% endblock %}
