@@ -341,11 +341,8 @@ def invoice():
         total = 0
         tax = 0
         price = 0
-        if buy :
-            for buy in buy:
-                price = buy.productprice + price
-                total = buy.total + total
-                tax = buy.totaltax + tax
+
+
 
         return render_template('invoice.html', buy=buy,total=total,tax=tax,price=price)
 
